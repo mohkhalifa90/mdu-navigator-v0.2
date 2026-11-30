@@ -1,6 +1,6 @@
 /* ---------- i18n: English and Swedish ---------- */
 const T = {
- en:{hybrid:'In the room and online ({w})',stUS:'the stairs by the Student Centre',dirShow:'Directions ({n})',left:'left',right:'right',dirFirst:'Head towards {lm}.',dirFromStairs:'From the stairs, head towards {lm}.',dirFromStairsPlain:'Leave the stairs and follow the line.',dirTurnAt:'After about {m} m, turn {s} at {lm}.',dirTurn:'After about {m} m, turn {s}.',dirEndSide:'After about {m} m, {r} is on your {s}.',dirEndAhead:'After about {m} m, {r} is straight ahead.',dirEnd:'After about {m} m you are at the orange pin.',dirStair:'After about {m} m you reach the stairs.',noteMgmt:'Division of Management Support takes two floors of T Block (floors 2 and 3). On floor 3: take the stairs in front of the library up; at the landing the sign points right to Ledningsstöd.',noteMgmt2:'Division of Management Support takes floors 2 and 3 of T Block. On floor 2 it is behind the glass door by Zeta, then a card-only door for staff.',office:'Office',noteStaffCard:'Entrance by Zeta: through the glass door into the small corridor (T2-050, Zeta), then a card-only door for staff at the end.',noteT1022:'On floor 1 in the corridor in front of the library, towards the stairs (position approximate).',appTitle:'MDU Navigator',appSub:'Västerås · Eskilstuna',tNext:'Schedule',tSearch:'Search',tMap:'Map',tPlaces:'Places',tBus:'Bus',
+ en:{exitHere:'Go out here',enterHere:'Enter here',hybrid:'In the room and online ({w})',stUS:'the stairs by the Student Centre',dirShow:'Directions ({n})',left:'left',right:'right',dirFirst:'Head towards {lm}.',dirFromStairs:'From the stairs, head towards {lm}.',dirFromStairsPlain:'Leave the stairs and follow the line.',dirTurnAt:'After about {m} m, turn {s} at {lm}.',dirTurn:'After about {m} m, turn {s}.',dirEndSide:'After about {m} m, {r} is on your {s}.',dirEndAhead:'After about {m} m, {r} is straight ahead.',dirEnd:'After about {m} m you are at the orange pin.',dirStair:'After about {m} m you reach the stairs.',noteMgmt:'Division of Management Support takes two floors of T Block (floors 2 and 3). On floor 3: take the stairs in front of the library up; at the landing the sign points right to Ledningsstöd.',noteMgmt2:'Division of Management Support takes floors 2 and 3 of T Block. On floor 2 it is behind the glass door by Zeta, then a card-only door for staff.',office:'Office',noteStaffCard:'Entrance by Zeta: through the glass door into the small corridor (T2-050, Zeta), then a card-only door for staff at the end.',noteT1022:'On floor 1 in the corridor in front of the library, towards the stairs (position approximate).',appTitle:'MDU Navigator',appSub:'Västerås · Eskilstuna',tNext:'Schedule',tSearch:'Search',tMap:'Map',tPlaces:'Places',tBus:'Bus',
   vas:'Västerås',esk:'Eskilstuna',
   next:'Next session',now:'Happening now',later:'Coming up',updAgo:'Updated {t}',agoNow:'just now',agoMin:'{n} min ago',agoH:'{n} h ago',agoD:'{n} days ago',offline:'No internet. Showing your saved schedule from {t}.',syncFail:'KronoX didn’t answer. Your saved schedule is still here.',tryAgain:'Try again',noDay:'No classes this day 🎉',weekN:'Week {n}',pullRefresh:'Pull to update',releaseRefresh:'Release to update',refreshing:'Updating…',lastClass:'your last class',walkFrom:'{m} min walk from {r} · {g} min break',tight:'Tight',share:'Share',shareText:'Meet me at {r}',copied:'Link copied',recent:'Recent searches',courseRooms:'Rooms for {c}',didMean:'Did you mean',vib:'Vibrate on taps',onbHi:'Welcome to MDU Navigator',onbCampus:'Which campus do you study on?',both:'Both',onbNext:'Next',skip:'Skip',onbLater:'Later',onbSched:'Add your schedule',onbHome:'Keep it on your home screen',onbHomeD:'It opens like an app and works without internet.',done:'Done',gotIt:'Got it',onbLaterHint:'You can do this later from the Student tab.',onbLang:'Language',srRoute:'Route to {r}: {n} steps, about {m} min',floorN:'Floor {n}',prevWeek:'Previous week',nextWeek:'Next week',roomTba:'Room TBA',roomTbaLong:'No room booked yet in KronoX',progress:'How much of the session has passed',progDone:'{p}% done',laterSame:'Later the same day',goTo:'Take me to',online:'Online',deadline:'Deadline',nextDeadline:'Next deadline',
   notMapped:'This room isn’t on the map yet',example:'Example',yours:'Your schedule',
@@ -18,7 +18,7 @@ const T = {
   minsWalk:'About {n} min walk (estimate)',noRoute:'No route to this place yet. It is marked on the map: {p}.',otherCampus:'This room is in {c}. Check the Bus tab for the MDU bus.',
   pickStart:'Where are you now?',entrances:'Entrances',nearRoom:'I’m next to room…',tapMap:'Pick my spot on the map',tapMapHint:'Tap the room closest to you',
   setStart:'Set as my starting point',setStartHint:'New routes will start from this room instead of the entrance.',startSet:'Routes now start from {r}',indoorOnly:'Stay indoors',
-  outStep:'Walk outside from “{from}” to “{to}” (about 1 min)',cancel:'Cancel',close:'Close',sameSpot:'You’re already there.',
+  outStep:'Go OUT of the building through “{from}” (red “Go out here” tag on the map), walk outside and go in through “{to}” (about 1 min)',cancel:'Cancel',close:'Close',sameSpot:'You’re already there.',
   wc:'Toilets',food:'Food & café',quiet:'Quiet spaces',help:'Help & service',aed:'Defibrillators',halls:'Named halls',lib:'Library',entr:'Entrances',
   stairsBy:'the stairs by {r}',stSpiral:'the spiral stairs in the middle',stUA:'the north-west stairs',stUB:'the west stairs (middle)',stUC:'the south-west stairs',stUE:'the east stairs',stUT:'the stairs in front of the library (by U2-273)',stUL:'the stairs inside the University Library',stUTB:'the stairs inside T Block (north-west corner)',
   stEW:'the Västra länken stairwell',stEE:'the Östra länken stairwell',stEC:'the lifts by Studenttorget',stES:'the lift by the C building',
@@ -45,7 +45,7 @@ const T = {
   busForNone:'Coming from {from}? No MDU bus that day gets you to {c} in time.',
   termOff:'Outside the semester',holiday:'Public holiday',weekend:'Weekend'
  },
- sv:{hybrid:'I salen och online ({w})',stUS:'trappan vid Studentcentrum',dirShow:'Vägbeskrivning ({n})',left:'vänster',right:'höger',dirFirst:'Gå mot {lm}.',dirFromStairs:'Från trappan, gå mot {lm}.',dirFromStairsPlain:'Gå från trappan och följ linjen.',dirTurnAt:'Efter cirka {m} m, sväng {s} vid {lm}.',dirTurn:'Efter cirka {m} m, sväng {s}.',dirEndSide:'Efter cirka {m} m ligger {r} på din {s} sida.',dirEndAhead:'Efter cirka {m} m ligger {r} rakt fram.',dirEnd:'Efter cirka {m} m är du vid den orange nålen.',dirStair:'Efter cirka {m} m kommer du till trappan.',noteMgmt:'Ledningsstöd har två plan i Hus T (plan 2 och 3). Plan 3: ta trappan framför biblioteket upp; vid trapplanet pekar skylten åt höger till Ledningsstöd.',noteMgmt2:'Ledningsstöd har plan 2 och 3 i Hus T. På plan 2 ligger det bakom glasdörren vid Zeta, sedan en kortdörr för personal.',office:'Kontor',noteStaffCard:'Ingång vid Zeta: genom glasdörren in i den lilla korridoren (T2-050, Zeta), sedan en kortdörr för personal längst in.',noteT1022:'På plan 1 i korridoren framför biblioteket, mot trappan (ungefärlig position).',appTitle:'MDU Navigator',appSub:'Västerås · Eskilstuna',tNext:'Schema',tSearch:'Sök',tMap:'Karta',tPlaces:'Platser',tBus:'Buss',
+ sv:{exitHere:'Gå ut här',enterHere:'Gå in här',hybrid:'I salen och online ({w})',stUS:'trappan vid Studentcentrum',dirShow:'Vägbeskrivning ({n})',left:'vänster',right:'höger',dirFirst:'Gå mot {lm}.',dirFromStairs:'Från trappan, gå mot {lm}.',dirFromStairsPlain:'Gå från trappan och följ linjen.',dirTurnAt:'Efter cirka {m} m, sväng {s} vid {lm}.',dirTurn:'Efter cirka {m} m, sväng {s}.',dirEndSide:'Efter cirka {m} m ligger {r} på din {s} sida.',dirEndAhead:'Efter cirka {m} m ligger {r} rakt fram.',dirEnd:'Efter cirka {m} m är du vid den orange nålen.',dirStair:'Efter cirka {m} m kommer du till trappan.',noteMgmt:'Ledningsstöd har två plan i Hus T (plan 2 och 3). Plan 3: ta trappan framför biblioteket upp; vid trapplanet pekar skylten åt höger till Ledningsstöd.',noteMgmt2:'Ledningsstöd har plan 2 och 3 i Hus T. På plan 2 ligger det bakom glasdörren vid Zeta, sedan en kortdörr för personal.',office:'Kontor',noteStaffCard:'Ingång vid Zeta: genom glasdörren in i den lilla korridoren (T2-050, Zeta), sedan en kortdörr för personal längst in.',noteT1022:'På plan 1 i korridoren framför biblioteket, mot trappan (ungefärlig position).',appTitle:'MDU Navigator',appSub:'Västerås · Eskilstuna',tNext:'Schema',tSearch:'Sök',tMap:'Karta',tPlaces:'Platser',tBus:'Buss',
   vas:'Västerås',esk:'Eskilstuna',
   next:'Nästa pass',now:'Pågår nu',later:'Kommande',updAgo:'Uppdaterat {t}',agoNow:'nyss',agoMin:'för {n} min sedan',agoH:'för {n} h sedan',agoD:'för {n} dagar sedan',offline:'Inget internet. Visar ditt sparade schema från {t}.',syncFail:'KronoX svarade inte. Ditt sparade schema finns kvar.',tryAgain:'Försök igen',noDay:'Inga pass den här dagen 🎉',weekN:'Vecka {n}',pullRefresh:'Dra för att uppdatera',releaseRefresh:'Släpp för att uppdatera',refreshing:'Uppdaterar…',lastClass:'ditt förra pass',walkFrom:'{m} min promenad från {r} · {g} min rast',tight:'Tajt',share:'Dela',shareText:'Vi ses vid {r}',copied:'Länken kopierad',recent:'Senaste sökningar',courseRooms:'Salar för {c}',didMean:'Menade du',vib:'Vibrera vid tryck',onbHi:'Välkommen till MDU Navigator',onbCampus:'Vilket campus studerar du på?',both:'Båda',onbNext:'Nästa',skip:'Hoppa över',onbLater:'Senare',onbSched:'Lägg till ditt schema',onbHome:'Ha den på hemskärmen',onbHomeD:'Den öppnas som en app och fungerar utan internet.',done:'Klar',gotIt:'Uppfattat',onbLaterHint:'Du kan göra det senare under fliken Student.',onbLang:'Språk',srRoute:'Väg till {r}: {n} steg, cirka {m} min',floorN:'Plan {n}',prevWeek:'Förra veckan',nextWeek:'Nästa vecka',roomTba:'Sal ej klar',roomTbaLong:'Ingen sal bokad i KronoX än',progress:'Hur mycket av passet som har gått',progDone:'{p} % klart',laterSame:'Senare samma dag',goTo:'Visa vägen till',online:'Online',deadline:'Inlämning',nextDeadline:'Nästa inlämning',
   notMapped:'Salen finns inte på kartan än',example:'Exempel',yours:'Ditt schema',
@@ -63,7 +63,7 @@ const T = {
   minsWalk:'Cirka {n} min promenad (uppskattning)',noRoute:'Ingen vägbeskrivning hit än. Platsen är markerad på kartan: {p}.',otherCampus:'Salen ligger i {c}. Se fliken Buss för MDU-bussen.',
   pickStart:'Var är du nu?',entrances:'Entréer',nearRoom:'Jag står vid sal…',tapMap:'Välj min plats på kartan',tapMapHint:'Tryck på salen närmast dig',
   setStart:'Använd som startpunkt',setStartHint:'Nya vägar börjar från den här salen i stället för entrén.',startSet:'Vägarna börjar nu från {r}',indoorOnly:'Gå inomhus',
-  outStep:'Gå utomhus från ”{from}” till ”{to}” (cirka 1 min)',cancel:'Avbryt',close:'Stäng',sameSpot:'Du är redan där.',
+  outStep:'Gå UT ur byggnaden genom ”{from}” (röd ”Gå ut här” på kartan), gå utomhus och in genom ”{to}” (cirka 1 min)',cancel:'Avbryt',close:'Stäng',sameSpot:'Du är redan där.',
   wc:'Toaletter',food:'Mat och café',quiet:'Lugna platser',help:'Hjälp och service',aed:'Hjärtstartare',halls:'Salar med namn',lib:'Bibliotek',entr:'Entréer',
   stairsBy:'trappan vid {r}',stSpiral:'spiraltrappan i mitten',stUA:'trappan i nordväst',stUB:'västra trappan (mitten)',stUC:'trappan i sydväst',stUE:'östra trappan',stUT:'trappan framför biblioteket (vid U2-273)',stUL:'trappan inne i Universitetsbiblioteket',stUTB:'trappan inne i hus T (nordvästra hörnet)',
   stEW:'trapphuset Västra länken',stEE:'trapphuset Östra länken',stEC:'hissarna vid Studenttorget',stES:'hissen vid C-huset',
@@ -146,8 +146,9 @@ vlink(['U1','U2'],['stS']); // stairs by the Student Centre (next to the defibri
 vlink(['E1','E2','E3','E4'],['stW','stE','stC','stS']);
 addEdge('U2:linkR','R3:ent_u',45); TRANS.set('U2:linkR|R3:ent_u','link');TRANS.set('R3:ent_u|U2:linkR','link');
 /* outdoor shortcut on the ground floor: R Block entrance by R1-121 <-> entrance between T and U (south side) */
-addEdge('R1:ent_n','U1:entS',110); TRANS.set('R1:ent_n|U1:entS','out');TRANS.set('U1:entS|R1:ent_n','out');
-const ENT_LABEL={'R1:ent_n':'ent_rn','U1:entS':'ent_us'};
+// the short walk outside between U and R uses R's main (west) entrance: the north one by R1-121 is mostly closed
+addEdge('R1:ent_w','U1:entS',120); TRANS.set('R1:ent_w|U1:entS','out');TRANS.set('U1:entS|R1:ent_w','out');
+const ENT_LABEL={'R1:ent_w':'ent_rw','R1:ent_n':'ent_rn','U1:entS':'ent_us'};
 let AVOID_OUT=!!store.get('mdu.indoor');
 
 function project(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,L=dx*dx+dy*dy;let u=L?((p.x-a.x)*dx+(p.y-a.y)*dy)/L:0;u=Math.max(0,Math.min(1,u));return{x:a.x+u*dx,y:a.y+u*dy};}
@@ -780,7 +781,7 @@ function mapTop(){return document.querySelector('.mapbar').offsetHeight+16;}
 function fitBox(x0,y0,x1,y1,pad=20){
   const W=svg.clientWidth||1,H=svg.clientHeight||1,sheetH=document.getElementById('sheet').offsetHeight,top=mapTop();
   const availH=Math.max(120,H-sheetH-top);
-  const bw=x1-x0+pad*2,bh=y1-y0+pad*2;
+  const bw=Math.max(x1-x0+pad*2,150),bh=Math.max(y1-y0+pad*2,150); // never zoom in further than ~150 map units (a single point would fill the screen)
   const k=Math.max(bw/W,bh/availH);
   vb.w=W*k;vb.h=H*k;vb.x=(x0+x1)/2-vb.w/2;vb.y=(y0+y1)/2-(top+availH/2)*k;
   vbInit=true;applyVB();
@@ -826,6 +827,13 @@ function renderMap(){
     // start point: a soft green pulse around the dot so it is easy to spot
     el('circle',{cx:sp.x,cy:sp.y,r:5.5,fill:'var(--start)',opacity:.35,class:'spulse'},svg);
     el('circle',{cx:sp.x,cy:sp.y,r:5,fill:'var(--start)',stroke:'#fff',"stroke-width":2},svg);
+  }
+  // outside walk: a clear "Go out here" / "Enter here" tag, because the plans only draw arrows pointing into the building
+  if(route) for(const s of route.marks.filter(s=>s.fk===floor&&s.lbl)){
+    const txt=(s.lbl==='exitHere'?'⬈ ':'⬊ ')+t(s.lbl), fs=6.5, w=txt.length*fs*0.56+8, hgt=fs+5;
+    const g=el('g',{transform:`translate(${s.x} ${s.y-14})`},svg);
+    el('rect',{x:-w/2,y:-hgt/2,width:w,height:hgt,rx:hgt/2,fill:s.lbl==='exitHere'?'#b3261e':'#0a7d2c',stroke:'#fff',"stroke-width":1.2},g);
+    const tx=el('text',{x:0,y:0.5,"text-anchor":'middle',"dominant-baseline":'middle',"font-size":fs,"font-weight":800,fill:'#fff'},g);tx.textContent=txt;
   }
   if(target&&target.fk===floor){
     // destination: the room number is redrawn in a clear label on top of the map (so nothing hides it),
@@ -932,7 +940,7 @@ function computeRoute(){
         const prev=POS.get(path[i-1]),pid=path[i-1].split(':')[1];
         if(prev.fk[0]!==p.fk[0]){ // building change: connecting corridor or a short walk outside
           const kind=TRANS.get(path[i-1]+'|'+path[i]);
-          marks.push({fk:prev.fk,x:prev.x,y:prev.y,sym:'→'},{fk:p.fk,x:p.x,y:p.y,sym:'→'});
+          marks.push({fk:prev.fk,x:prev.x,y:prev.y,sym:'→',lbl:kind==='out'?'exitHere':null},{fk:p.fk,x:p.x,y:p.y,sym:'→',lbl:kind==='out'?'enterHere':null});
           if(kind==='out'){outdoor=true;steps.push({fk:prev.fk,html:t('outStep',{from:t(ENT_LABEL[path[i-1]]),to:t(ENT_LABEL[path[i]])})});}
           else steps.push({fk:prev.fk,html:t('linkStep',{b:bLabel(p.fk[0]),f:fl(p.fk)})});
         }else{
