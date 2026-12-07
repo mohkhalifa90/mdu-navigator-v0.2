@@ -342,3 +342,11 @@ details > summary{min-height:44px}
 .steps .tgl:focus-visible{outline:2px solid #0a7d2c}
 .steps .turnsw{grid-column:2}
 .steps .turnsw .turns{margin-top:2px}
+.spbanner .sptgl{all:unset;display:flex;width:fit-content;align-items:center;gap:4px;margin-top:8px;font-weight:700;font-size:13px;cursor:pointer;padding:6px 12px;border-radius:999px;background:rgba(122,75,0,.12);min-height:28px}
+.spbanner .sptgl:focus-visible{outline:2px solid currentColor}
+.spbanner .sptgl svg{transition:transform .2s}
+.spbanner .sptimes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.spbanner .sph{font-weight:700;font-size:12.5px;margin-bottom:6px}
+.spbanner .spchips{display:flex;flex-wrap:wrap;gap:5px}
+.spbanner .spchips span{background:rgba(255,255,255,.75);border-radius:6px;padding:3px 7px;font-size:13px;font-weight:600}
+:root[data-theme="dark"] .spbanner .spchips span{background:rgba(0,0,0,.3)}
