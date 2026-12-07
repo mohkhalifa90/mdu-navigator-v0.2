@@ -1,6 +1,6 @@
 /* ---------- i18n: English and Swedish ---------- */
 const T = {
- en:{dirExit:'After about {m} m you reach the exit (red “Go out here” tag).',dirLink:'After about {m} m you reach the connecting corridor.',dirFromDoor:'Once inside, head towards {lm}.',dirFromDoorPlain:'Once inside, follow the line.',dirFromLink:'From the connecting corridor, head towards {lm}.',dirFromLinkPlain:'From the connecting corridor, follow the line.',dirLeaveTurn:'Leave the stairs and turn {s}.',dirStairSide:'After about {m} m, the stairs are on your {s}.',exitHere:'Go out here',enterHere:'Enter here',hybrid:'In the room and online ({w})',stUS:'the stairs by the Student Centre',dirShow:'Directions ({n})',left:'left',right:'right',dirFirst:'Head towards {lm}.',dirFromStairs:'From the stairs, head towards {lm}.',dirFromStairsPlain:'Leave the stairs and follow the line.',dirTurnAt:'After about {m} m, turn {s} at {lm}.',dirTurn:'After about {m} m, turn {s}.',dirEndSide:'After about {m} m, {r} is on your {s}.',dirEndAhead:'After about {m} m, {r} is straight ahead.',dirEnd:'After about {m} m you are at the orange pin.',dirStair:'After about {m} m you reach the stairs.',noteMgmt:'Division of Management Support takes two floors of T Block (floors 2 and 3). On floor 3: take the stairs in front of the library up; at the landing the sign points right to Ledningsstöd.',noteMgmt2:'Division of Management Support takes floors 2 and 3 of T Block. On floor 2 it is behind the glass door by Zeta, then a card-only door for staff.',office:'Office',noteStaffCard:'Entrance by Zeta: through the glass door into the small corridor (T2-050, Zeta), then a card-only door for staff at the end.',noteT1022:'On floor 1 in the corridor in front of the library, towards the stairs (position approximate).',appTitle:'MDU Navigator',appSub:'Västerås · Eskilstuna',tNext:'Schedule',tSearch:'Search',tMap:'Map',tPlaces:'Places',tBus:'Bus',
+ en:{busSpecial:'Special timetable',busSpecialSoon:'Different bus times on {d}. The times below change automatically on those days.',busSpecialToday:'Today the bus runs a special timetable ({d}). The times below are today’s.',busLive:'Times read from the MDU bus page {t}',busSaved:'Saved timetable (could not reach the MDU bus page)',dirExit:'After about {m} m you reach the exit (red “Go out here” tag).',dirLink:'After about {m} m you reach the connecting corridor.',dirFromDoor:'Once inside, head towards {lm}.',dirFromDoorPlain:'Once inside, follow the line.',dirFromLink:'From the connecting corridor, head towards {lm}.',dirFromLinkPlain:'From the connecting corridor, follow the line.',dirLeaveTurn:'Leave the stairs and turn {s}.',dirStairSide:'After about {m} m, the stairs are on your {s}.',exitHere:'Go out here',enterHere:'Enter here',hybrid:'In the room and online ({w})',stUS:'the stairs by the Student Centre',dirShow:'Directions ({n})',left:'left',right:'right',dirFirst:'Head towards {lm}.',dirFromStairs:'From the stairs, head towards {lm}.',dirFromStairsPlain:'Leave the stairs and follow the line.',dirTurnAt:'After about {m} m, turn {s} at {lm}.',dirTurn:'After about {m} m, turn {s}.',dirEndSide:'After about {m} m, {r} is on your {s}.',dirEndAhead:'After about {m} m, {r} is straight ahead.',dirEnd:'After about {m} m you are at the orange pin.',dirStair:'After about {m} m you reach the stairs.',noteMgmt:'Division of Management Support takes two floors of T Block (floors 2 and 3). On floor 3: take the stairs in front of the library up; at the landing the sign points right to Ledningsstöd.',noteMgmt2:'Division of Management Support takes floors 2 and 3 of T Block. On floor 2 it is behind the glass door by Zeta, then a card-only door for staff.',office:'Office',noteStaffCard:'Entrance by Zeta: through the glass door into the small corridor (T2-050, Zeta), then a card-only door for staff at the end.',noteT1022:'On floor 1 in the corridor in front of the library, towards the stairs (position approximate).',appTitle:'MDU Navigator',appSub:'Västerås · Eskilstuna',tNext:'Schedule',tSearch:'Search',tMap:'Map',tPlaces:'Places',tBus:'Bus',
   vas:'Västerås',esk:'Eskilstuna',
   next:'Next session',now:'Happening now',later:'Coming up',updAgo:'Updated {t}',agoNow:'just now',agoMin:'{n} min ago',agoH:'{n} h ago',agoD:'{n} days ago',offline:'No internet. Showing your saved schedule from {t}.',syncFail:'KronoX didn’t answer. Your saved schedule is still here.',tryAgain:'Try again',noDay:'No classes this day 🎉',weekN:'Week {n}',pullRefresh:'Pull to update',releaseRefresh:'Release to update',refreshing:'Updating…',lastClass:'your last class',walkFrom:'{m} min walk from {r} · {g} min break',tight:'Tight',share:'Share',shareText:'Meet me at {r}',copied:'Link copied',recent:'Recent searches',courseRooms:'Rooms for {c}',didMean:'Did you mean',vib:'Vibrate on taps',onbHi:'Welcome to MDU Navigator',onbCampus:'Which campus do you study on?',both:'Both',onbNext:'Next',skip:'Skip',onbLater:'Later',onbSched:'Add your schedule',onbHome:'Keep it on your home screen',onbHomeD:'It opens like an app and works without internet.',done:'Done',gotIt:'Got it',onbLaterHint:'You can do this later from the Student tab.',onbLang:'Language',srRoute:'Route to {r}: {n} steps, about {m} min',floorN:'Floor {n}',prevWeek:'Previous week',nextWeek:'Next week',roomTba:'Room TBA',roomTbaLong:'No room booked yet in KronoX',progress:'How much of the session has passed',progDone:'{p}% done',laterSame:'Later the same day',goTo:'Take me to',online:'Online',deadline:'Deadline',nextDeadline:'Next deadline',
   notMapped:'This room isn’t on the map yet',example:'Example',yours:'Your schedule',
@@ -45,7 +45,7 @@ const T = {
   busForNone:'Coming from {from}? No MDU bus that day gets you to {c} in time.',
   termOff:'Outside the semester',holiday:'Public holiday',weekend:'Weekend'
  },
- sv:{dirExit:'Efter cirka {m} m kommer du till utgången (röd ”Gå ut här”).',dirLink:'Efter cirka {m} m kommer du till förbindelsegången.',dirFromDoor:'När du kommit in, gå mot {lm}.',dirFromDoorPlain:'När du kommit in, följ linjen.',dirFromLink:'Från förbindelsegången, gå mot {lm}.',dirFromLinkPlain:'Från förbindelsegången, följ linjen.',dirLeaveTurn:'Gå från trappan och sväng {s}.',dirStairSide:'Efter cirka {m} m ligger trappan på din {s} sida.',exitHere:'Gå ut här',enterHere:'Gå in här',hybrid:'I salen och online ({w})',stUS:'trappan vid Studentcentrum',dirShow:'Vägbeskrivning ({n})',left:'vänster',right:'höger',dirFirst:'Gå mot {lm}.',dirFromStairs:'Från trappan, gå mot {lm}.',dirFromStairsPlain:'Gå från trappan och följ linjen.',dirTurnAt:'Efter cirka {m} m, sväng {s} vid {lm}.',dirTurn:'Efter cirka {m} m, sväng {s}.',dirEndSide:'Efter cirka {m} m ligger {r} på din {s} sida.',dirEndAhead:'Efter cirka {m} m ligger {r} rakt fram.',dirEnd:'Efter cirka {m} m är du vid den orange nålen.',dirStair:'Efter cirka {m} m kommer du till trappan.',noteMgmt:'Ledningsstöd har två plan i Hus T (plan 2 och 3). Plan 3: ta trappan framför biblioteket upp; vid trapplanet pekar skylten åt höger till Ledningsstöd.',noteMgmt2:'Ledningsstöd har plan 2 och 3 i Hus T. På plan 2 ligger det bakom glasdörren vid Zeta, sedan en kortdörr för personal.',office:'Kontor',noteStaffCard:'Ingång vid Zeta: genom glasdörren in i den lilla korridoren (T2-050, Zeta), sedan en kortdörr för personal längst in.',noteT1022:'På plan 1 i korridoren framför biblioteket, mot trappan (ungefärlig position).',appTitle:'MDU Navigator',appSub:'Västerås · Eskilstuna',tNext:'Schema',tSearch:'Sök',tMap:'Karta',tPlaces:'Platser',tBus:'Buss',
+ sv:{busSpecial:'Särskild tidtabell',busSpecialSoon:'Andra busstider {d}. Tiderna nedan ändras automatiskt de dagarna.',busSpecialToday:'I dag går bussen enligt en särskild tidtabell ({d}). Tiderna nedan gäller i dag.',busLive:'Tider hämtade från MDU-bussens sida {t}',busSaved:'Sparad tidtabell (kunde inte nå MDU-bussens sida)',dirExit:'Efter cirka {m} m kommer du till utgången (röd ”Gå ut här”).',dirLink:'Efter cirka {m} m kommer du till förbindelsegången.',dirFromDoor:'När du kommit in, gå mot {lm}.',dirFromDoorPlain:'När du kommit in, följ linjen.',dirFromLink:'Från förbindelsegången, gå mot {lm}.',dirFromLinkPlain:'Från förbindelsegången, följ linjen.',dirLeaveTurn:'Gå från trappan och sväng {s}.',dirStairSide:'Efter cirka {m} m ligger trappan på din {s} sida.',exitHere:'Gå ut här',enterHere:'Gå in här',hybrid:'I salen och online ({w})',stUS:'trappan vid Studentcentrum',dirShow:'Vägbeskrivning ({n})',left:'vänster',right:'höger',dirFirst:'Gå mot {lm}.',dirFromStairs:'Från trappan, gå mot {lm}.',dirFromStairsPlain:'Gå från trappan och följ linjen.',dirTurnAt:'Efter cirka {m} m, sväng {s} vid {lm}.',dirTurn:'Efter cirka {m} m, sväng {s}.',dirEndSide:'Efter cirka {m} m ligger {r} på din {s} sida.',dirEndAhead:'Efter cirka {m} m ligger {r} rakt fram.',dirEnd:'Efter cirka {m} m är du vid den orange nålen.',dirStair:'Efter cirka {m} m kommer du till trappan.',noteMgmt:'Ledningsstöd har två plan i Hus T (plan 2 och 3). Plan 3: ta trappan framför biblioteket upp; vid trapplanet pekar skylten åt höger till Ledningsstöd.',noteMgmt2:'Ledningsstöd har plan 2 och 3 i Hus T. På plan 2 ligger det bakom glasdörren vid Zeta, sedan en kortdörr för personal.',office:'Kontor',noteStaffCard:'Ingång vid Zeta: genom glasdörren in i den lilla korridoren (T2-050, Zeta), sedan en kortdörr för personal längst in.',noteT1022:'På plan 1 i korridoren framför biblioteket, mot trappan (ungefärlig position).',appTitle:'MDU Navigator',appSub:'Västerås · Eskilstuna',tNext:'Schema',tSearch:'Sök',tMap:'Karta',tPlaces:'Platser',tBus:'Buss',
   vas:'Västerås',esk:'Eskilstuna',
   next:'Nästa pass',now:'Pågår nu',later:'Kommande',updAgo:'Uppdaterat {t}',agoNow:'nyss',agoMin:'för {n} min sedan',agoH:'för {n} h sedan',agoD:'för {n} dagar sedan',offline:'Inget internet. Visar ditt sparade schema från {t}.',syncFail:'KronoX svarade inte. Ditt sparade schema finns kvar.',tryAgain:'Försök igen',noDay:'Inga pass den här dagen 🎉',weekN:'Vecka {n}',pullRefresh:'Dra för att uppdatera',releaseRefresh:'Släpp för att uppdatera',refreshing:'Uppdaterar…',lastClass:'ditt förra pass',walkFrom:'{m} min promenad från {r} · {g} min rast',tight:'Tajt',share:'Dela',shareText:'Vi ses vid {r}',copied:'Länken kopierad',recent:'Senaste sökningar',courseRooms:'Salar för {c}',didMean:'Menade du',vib:'Vibrera vid tryck',onbHi:'Välkommen till MDU Navigator',onbCampus:'Vilket campus studerar du på?',both:'Båda',onbNext:'Nästa',skip:'Hoppa över',onbLater:'Senare',onbSched:'Lägg till ditt schema',onbHome:'Ha den på hemskärmen',onbHomeD:'Den öppnas som en app och fungerar utan internet.',done:'Klar',gotIt:'Uppfattat',onbLaterHint:'Du kan göra det senare under fliken Student.',onbLang:'Språk',srRoute:'Väg till {r}: {n} steg, cirka {m} min',floorN:'Plan {n}',prevWeek:'Förra veckan',nextWeek:'Nästa vecka',roomTba:'Sal ej klar',roomTbaLong:'Ingen sal bokad i KronoX än',progress:'Hur mycket av passet som har gått',progDone:'{p} % klart',laterSame:'Senare samma dag',goTo:'Visa vägen till',online:'Online',deadline:'Inlämning',nextDeadline:'Nästa inlämning',
   notMapped:'Salen finns inte på kartan än',example:'Exempel',yours:'Ditt schema',
@@ -370,8 +370,36 @@ const BUS={vas:['06:00','06:50','08:00','09:15','10:15','11:15','12:15','13:15',
 const BUS_MIN=40;
 const STOP={vas:{q:'Vasagatan Solbergagatan Västerås'},esk:{q:'Rademachergatan 26 Eskilstuna'}};
 function busDay(p){if(p.wd>=5)return 'weekend';if(isHoliday(p))return 'holiday';if(!inTerm(p))return 'term';return null;}
-function departures(from,dateMs){const p=sthParts(new Date(dateMs));if(busDay(p))return [];
-  return BUS[from].map(s=>{const [h,m]=s.split(':').map(Number);const dep=sthDate(p.y,p.m,p.d,h,m).getTime();return {dep,arr:dep+BUS_MIN*60000};});}
+// live timetable read from the bus page on mdu.se (through our relay); the built-in BUS above is the fallback
+const BUS_URL=ICS_PROXY.replace(/\/$/,'')+'/bus';
+let BUS_LIVE=store.get('mdu.buslive',null);
+const busValid=d=>d&&d.ok&&d.regular&&['vas','esk'].every(k=>Array.isArray(d.regular[k])&&d.regular[k].length>=4&&d.regular[k].every(x=>/^\d\d:\d\d$/.test(x)));
+async function refreshBus(force){
+  if(!ICS_PROXY.startsWith('https://'))return false;
+  if(!force&&BUS_LIVE&&Date.now()-BUS_LIVE.at<6*3600e3)return false;
+  try{const r=await fetch(BUS_URL,{cache:'no-store'});const d=await r.json();
+    if(!busValid(d))return false;
+    BUS_LIVE={at:Date.now(),d};store.set('mdu.buslive',BUS_LIVE);return true;}
+  catch(e){return false;}
+}
+function busPlan(from,p){
+  const k=`${p.y}-${String(p.m).padStart(2,'0')}-${String(p.d).padStart(2,'0')}`,d=BUS_LIVE&&busValid(BUS_LIVE.d)?BUS_LIVE.d:null;
+  if(d){
+    const sp=(d.special||[]).find(x=>x.dates.includes(k)&&Array.isArray(x[from]));
+    if(sp)return {times:sp[from],special:sp};
+    if(d.gap&&k>d.gap.after&&k<d.gap.before)return {times:[],off:'holiday'};
+  }
+  const off=busDay(p);if(off)return {times:[],off};
+  return {times:d?d.regular[from]:BUS[from]};
+}
+function busMin(){const m=BUS_LIVE&&BUS_LIVE.d&&+BUS_LIVE.d.min;return m>10&&m<120?m:BUS_MIN;}
+function departures(from,dateMs){const p=sthParts(new Date(dateMs));const pl=busPlan(from,p);
+  return pl.times.map(s=>{const [h,m]=s.split(':').map(Number);const dep=sthDate(p.y,p.m,p.d,h,m).getTime();return {dep,arr:dep+busMin()*60000,special:pl.special||null};});}
+// the next days that run a special timetable (to warn about them on the Bus tab)
+function busSpecialSoon(){const d=BUS_LIVE&&BUS_LIVE.d;if(!d||!d.special)return null;
+  const today=sthParts(new Date()),k0=`${today.y}-${String(today.m).padStart(2,'0')}-${String(today.d).padStart(2,'0')}`;
+  const lim=sthParts(new Date(Date.now()+14*864e5)),k1=`${lim.y}-${String(lim.m).padStart(2,'0')}-${String(lim.d).padStart(2,'0')}`;
+  return d.special.find(x=>x.dates.some(z=>z>=k0&&z<=k1))||null;}
 function nextBus(from){
   for(let i=0;i<21;i++){const day=Date.now()+i*864e5;const list=departures(from,day).filter(x=>x.dep>Date.now());if(list.length)return list[0];}
   return null;
@@ -756,7 +784,9 @@ function setCampus(c){if(c===campus)return;campus=c;store.set('mdu.campus',c);bl
 /* ---------- Bus ---------- */
 function renderBus(){
   const el=document.getElementById('v-bus');const to=busFrom==='vas'?'esk':'vas';
-  const p=sthParts(new Date()),off=busDay(p),today=departures(busFrom,Date.now()),nb=nextBus(busFrom);
+  const p=sthParts(new Date()),plan=busPlan(busFrom,p),off=plan.off||null,today=departures(busFrom,Date.now()),nb=nextBus(busFrom);
+  const sp=busSpecialSoon(),live=BUS_LIVE&&busValid(BUS_LIVE.d);
+  const spDays=sp?sp.dates.map(k=>{const [y,m,d]=k.split('-').map(Number);return fmtDay(sthDate(y,m,d,12,0).getTime());}).join(', '):'';
   const upcoming=today.filter(x=>x.dep>Date.now());
   let big;
   if(nb&&dayKey(new Date(nb.dep))===dayKey(new Date())) big=`<div class="busbig"><span class="code">${fmtTime(nb.dep)}</span><span class="muted">→ ${t(to)} · ${t('busArr',{t:fmtTime(nb.arr)})}</span></div><div class="pill">${t('inX')} ${fmtRel(nb.dep)}</div>`;
@@ -764,10 +794,12 @@ function renderBus(){
   const stopTxt=t(busFrom==='vas'?'busStopVas':'busStopEsk');
   el.innerHTML=`<figure class="bushero"><img src="img/mdu-bus.jpg" alt="${esc(t('busImgAlt'))}" loading="lazy"><figcaption><b>${t('busT')}</b><span>Västerås ⇄ Eskilstuna</span></figcaption></figure>
    <div class="seg big" role="group">${['vas','esk'].map(c=>`<button type="button" data-f="${c}" aria-pressed="${c===busFrom}">${t('busFrom',{c:t(c)})}</button>`).join('')}</div>
+   ${sp?`<div class="banner warn" role="status"><b>${esc(sp.title||t('busSpecial'))}</b> <span>${t(plan.special?'busSpecialToday':'busSpecialSoon',{d:esc(spDays)})}</span></div>`:''}
    <div class="card"><div class="eyebrow">${t('busNext')}</div>${big}</div>
    <div class="card"><div class="eyebrow">${t('busStop')}</div><p style="margin:6px 0 10px">${esc(stopTxt)}</p>
      <a class="btn sec" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(STOP[busFrom].q)}" target="_blank" rel="noopener">${t('openMap')}</a></div>
    ${today.length?`<div class="eyebrow">${t('busToday')}</div><div class="card"><div class="deps">${today.map(x=>`<span class="dep ${x.dep<=Date.now()?'past':''} ${upcoming[0]===x?'nx':''}"><b class="code">${fmtTime(x.dep)}</b><span class="code small">${fmtTime(x.arr)}</span></span>`).join('')}</div></div>`:''}
+   <p class="note">${live?t('busLive',{t:agoText(BUS_LIVE.at)}):t('busSaved')} · <a href="https://mdu.se/en/malardalen-university/student/during-your-studies/campus-and-premises/mdu-bus" target="_blank" rel="noopener">mdu.se</a></p>
    <p class="note">${t('busRules')}</p>`;
   el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{busFrom=b.dataset.f;store.set('mdu.busfrom',busFrom);renderBus();});
 }
@@ -1136,7 +1168,9 @@ applyLang();
 setView(view);
 setInterval(()=>{if(view==='next')renderNext();if(view==='bus')renderBus();if(view==='places')renderPlaces();},60000);
 refreshAll(true);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){const old=SCHEDS.some(s=>s.source==='link'&&Date.now()-(s.fetched||0)>30*60000);if(old)refreshAll(true);if(view==='next')renderNext();}});
+const busSync=f=>refreshBus(f).then(ch=>{if(ch&&view==='bus')renderBus();if(ch&&view==='next')renderNext();});
+busSync(false);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){busSync(false);const old=SCHEDS.some(s=>s.source==='link'&&Date.now()-(s.fetched||0)>30*60000);if(old)refreshAll(true);if(view==='next')renderNext();}});
 /* Android app: the keyboard is drawn over the page, so size the app to the visible area */
 if(IS_NATIVE&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==='android'&&window.visualViewport){
   const vv=window.visualViewport;
