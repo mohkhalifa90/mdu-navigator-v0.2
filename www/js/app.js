@@ -376,7 +376,7 @@ let BUS_LIVE=store.get('mdu.buslive',null);
 const busValid=d=>d&&d.ok&&d.regular&&['vas','esk'].every(k=>Array.isArray(d.regular[k])&&d.regular[k].length>=4&&d.regular[k].every(x=>/^\d\d:\d\d$/.test(x)));
 async function refreshBus(force){
   if(!ICS_PROXY.startsWith('https://'))return false;
-  if(!force&&BUS_LIVE&&Date.now()-BUS_LIVE.at<6*3600e3)return false;
+  if(!force&&BUS_LIVE&&Date.now()-BUS_LIVE.at<30*60e3)return false; // check at most every 30 minutes
   try{const r=await fetch(BUS_URL,{cache:'no-store'});const d=await r.json();
     if(!busValid(d))return false;
     BUS_LIVE={at:Date.now(),d};store.set('mdu.buslive',BUS_LIVE);return true;}
@@ -395,11 +395,11 @@ function busPlan(from,p){
 function busMin(){const m=BUS_LIVE&&BUS_LIVE.d&&+BUS_LIVE.d.min;return m>10&&m<120?m:BUS_MIN;}
 function departures(from,dateMs){const p=sthParts(new Date(dateMs));const pl=busPlan(from,p);
   return pl.times.map(s=>{const [h,m]=s.split(':').map(Number);const dep=sthDate(p.y,p.m,p.d,h,m).getTime();return {dep,arr:dep+busMin()*60000,special:pl.special||null};});}
-// the next days that run a special timetable (to warn about them on the Bus tab)
+// the next special timetable that has not ended yet (to warn about it on the Bus tab)
 function busSpecialSoon(){const d=BUS_LIVE&&BUS_LIVE.d;if(!d||!d.special)return null;
   const today=sthParts(new Date()),k0=`${today.y}-${String(today.m).padStart(2,'0')}-${String(today.d).padStart(2,'0')}`;
-  const lim=sthParts(new Date(Date.now()+14*864e5)),k1=`${lim.y}-${String(lim.m).padStart(2,'0')}-${String(lim.d).padStart(2,'0')}`;
-  return d.special.find(x=>x.dates.some(z=>z>=k0&&z<=k1))||null;}
+  // shown as soon as the university publishes it, until its last day has passed
+  return d.special.filter(x=>x.dates.some(z=>z>=k0)).sort((a,b)=>a.dates[0]<b.dates[0]?-1:1)[0]||null;}
 function nextBus(from){
   for(let i=0;i<21;i++){const day=Date.now()+i*864e5;const list=departures(from,day).filter(x=>x.dep>Date.now());if(list.length)return list[0];}
   return null;
