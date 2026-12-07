@@ -278,7 +278,8 @@ function demoEvents(){
 }
 
 /* ---------- schedules (several courses) ---------- */
-const COLORS=['#ff4900','#2563c9','#1f8a5b','#8a3fd1','#c2185b','#00838f','#a86b00','#5d4037'];
+// course colours: no orange (that is the app's own colour, used for buttons and the pin)
+const COLORS=['#2563c9','#1f8a5b','#8a3fd1','#00838f','#c2185b','#3949ab','#6d8b1f','#5d4037'];
 let SCHEDS=store.get('mdu.scheds');
 if(!Array.isArray(SCHEDS)){ // migrate the single schedule from v0.1
   const old=store.get('mdu.sched');SCHEDS=[];
@@ -295,12 +296,22 @@ function addSchedule(events,source,url){
   else{s={id:'s'+Date.now()+Math.random().toString(36).slice(2,6),name,color:nextColor(),source,url:url||'',events,fetched:Date.now()};SCHEDS.push(s);}
   saveScheds();return s;
 }
+// every course gets its own colour (also when one KronoX link holds several courses); remembered, so it never changes
+let CCOL=store.get('mdu.ccol')||{};
+function courseColor(name){
+  const k=String(name||'').trim().toLowerCase()||'?';
+  if(CCOL[k]!==undefined)return CCOL[k];
+  const live=new Set();for(const s of SCHEDS)for(const e of s.events)live.add(String(e.course||s.name||'').trim().toLowerCase());
+  const used=new Set(Object.entries(CCOL).filter(([c])=>live.has(c)).map(([,v])=>v));
+  let i=0;while(i<COLORS.length&&used.has(i))i++;if(i>=COLORS.length)i=Object.keys(CCOL).length%COLORS.length;
+  CCOL[k]=i;store.set('mdu.ccol',CCOL);return i;
+}
 function allEvents(){
   if(!SCHEDS.length) return demoEvents();
   const seen=new Set(),out=[];
   for(const s of SCHEDS) for(const e of s.events){
     const k=e.uid||(e.start+'|'+e.location+'|'+e.moment);
-    if(seen.has(k))continue;seen.add(k);out.push({...e,sid:s.id,color:s.color});
+    if(seen.has(k))continue;seen.add(k);out.push({...e,sid:s.id,color:courseColor(e.course||s.name)});
   }
   return out.sort((a,b)=>a.start-b.start);
 }
@@ -677,7 +688,7 @@ function renderNext(){
   // my courses
   h+=`<div class="card" id="myc"><div class="eyebrow">${t('myCourses')}</div>`;
   if(!SCHEDS.length) h+=`<p class="small muted" style="margin:6px 0 0">${t('exampleNote')}</p>`;
-  else h+=`<div class="list" style="margin-top:4px">${SCHEDS.map(s=>`<div class="item course">${dot(s.color)}<span><span class="t">${esc(s.name)}</span><br><span class="s">${s.source==='link'?t('fromLink'):t('fromFile')} · ${t('sessions',{n:s.events.length})} · ${esc(t('updated',{t:fmtDay(s.fetched)+' '+fmtTime(s.fetched)}))}</span></span><button class="ghost" type="button" data-rm="${s.id}">${t('remove')}</button></div>`).join('')}</div>`;
+  else h+=`<div class="list" style="margin-top:4px">${SCHEDS.map(s=>`<div class="item course">${dot(courseColor(s.name))}<span><span class="t">${esc(s.name)}</span><br><span class="s">${s.source==='link'?t('fromLink'):t('fromFile')} · ${t('sessions',{n:s.events.length})} · ${esc(t('updated',{t:fmtDay(s.fetched)+' '+fmtTime(s.fetched)}))}</span></span><button class="ghost" type="button" data-rm="${s.id}">${t('remove')}</button></div>`).join('')}</div>`;
   h+=`</div>
    <div class="card" id="addc"><div class="eyebrow">${t('addCourse')}</div><p class="small muted" style="margin:4px 0 0">${t('addHint')}</p>
     <label class="search" for="icsUrl" style="margin-top:10px"><input id="icsUrl" type="url" inputmode="url" autocomplete="off" placeholder="${t('linkPh')}" aria-label="${t('linkPh')}"></label>
@@ -1219,9 +1230,11 @@ if('serviceWorker' in navigator&&!IS_NATIVE&&(location.protocol==='https:'||loca
 function showOnboarding(){
   const o=document.getElementById('onb');if(!o)return;
   const standalone=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
-  const steps=IS_NATIVE||standalone?2:3;let step=1,pick=store.get('mdu.campus')||'vas';
+  // only the "add to home screen" question is asked; campus and schedule are chosen later in the app itself
+  if(IS_NATIVE||standalone){store.set('mdu.onb',1);return;}
+  const steps=1;let step=3,pick=store.get('mdu.campus')||'vas';
   const finish=()=>{store.set('mdu.onb',1);store.set('mdu.a2hs',Date.now());o.hidden=true;document.body.classList.remove('onb');renderNext();renderA2HS();};
-  const dots=()=>`<div class="odots" aria-hidden="true">${Array.from({length:steps},(_,k)=>`<i class="${k+1===step?'on':''}"></i>`).join('')}</div>`;
+  const dots=()=>'';
   const draw=()=>{
     let h=`<div class="otop">${dots()}<button class="ghost oclose" type="button" id="oclose" aria-label="${t('close')}">✕</button></div>`;
     if(step===1){h+=`<h2>${t('onbHi')}</h2><p class="muted">${t('onbCampus')}</p><div class="opts" role="radiogroup">${[['vas',t('vas')],['esk',t('esk')],['both',t('both')]].map(([k,l])=>`<button type="button" role="radio" class="oopt ${pick===k?'on':''}" data-pick="${k}" aria-checked="${pick===k}">${tileHtml(k==='both'?'link':'mdu')}<span>${esc(l)}</span></button>`).join('')}</div>
