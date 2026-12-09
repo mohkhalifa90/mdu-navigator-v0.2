@@ -350,3 +350,7 @@ details > summary{min-height:44px}
 .spbanner .spchips{display:flex;flex-wrap:wrap;gap:5px}
 .spbanner .spchips span{background:rgba(255,255,255,.75);border-radius:6px;padding:3px 7px;font-size:13px;font-weight:600}
 :root[data-theme="dark"] .spbanner .spchips span{background:rgba(0,0,0,.3)}
+.iossteps{margin:8px 0 4px;padding-inline-start:22px;display:flex;flex-direction:column;gap:8px;line-height:1.45}
+.iossteps li::marker{font-weight:800;color:var(--accent,#d63c00)}
+.iossteps .shareic{width:18px;height:18px;vertical-align:-3px;color:#0a84ff;pointer-events:none}
+.a2hs .shareic{width:18px;height:18px;vertical-align:-3px;color:#0a84ff;pointer-events:none}
