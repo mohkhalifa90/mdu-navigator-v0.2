@@ -7,7 +7,7 @@
     "android": "cap sync android && cap open android",
     "ios": "cap sync ios && cap open ios",
     "serve": "python3 -m http.server 8080 -d www",
-    "icons": "capacitor-assets generate --iconBackgroundColor '#ff4900' --splashBackgroundColor '#ff4900'"
+    "icons": "capacitor-assets generate --iconBackgroundColor '#F25A0C' --splashBackgroundColor '#F25A0C'"
   },
   "license": "UNLICENSED",
   "dependencies": {

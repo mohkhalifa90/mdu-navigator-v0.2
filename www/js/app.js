@@ -511,16 +511,16 @@ const TILE={
   kronox:{bg:'#0d3b78',fg:'#fff',ch:'K'},
   canvas:{bg:'#e4202d',fg:'#fff',ch:'C'},
   canvasApp:{bg:'#e4202d',fg:'#fff',ic:'laptop'},
-  mdu:{bg:'#ff4900',fg:'#fff',ch:'M'},
-  it:{bg:'#ff4900',fg:'#fff',ic:'laptop'},
-  lib:{bg:'#ff4900',fg:'#fff',ic:'book'},
-  card:{bg:'#ff4900',fg:'#fff',ic:'card'},
+  mdu:{bg:'#F25A0C',fg:'#fff',ch:'M'},
+  it:{bg:'#F25A0C',fg:'#fff',ic:'laptop'},
+  lib:{bg:'#F25A0C',fg:'#fff',ic:'book'},
+  card:{bg:'#F25A0C',fg:'#fff',ic:'card'},
   phone:{bg:'#1f8a5b',fg:'#fff',ic:'phone'},
   mail:{bg:'#2563eb',fg:'#fff',ic:'mail'},
   food:{bg:'#8d6e63',fg:'#fff',ic:'food'},
   link:{bg:"var(--bg)",fg:"var(--ink)",ic:"link",line:true},
   entr:{bg:'#1f8a5b',fg:'#fff',ic:'door'},help:{bg:'#2563eb',fg:'#fff',ic:'info'},quiet:{bg:'#6d4bc4',fg:'#fff',ic:'moon'},
-  wc:{bg:'#0e7490',fg:'#fff',ic:'wc'},aed:{bg:'#c62828',fg:'#fff',ic:'heart'},halls:{bg:'#0d3b78',fg:'#fff',ic:'board'},clock:{bg:'#ff4900',fg:'#fff',ic:'clock'}};
+  wc:{bg:'#0e7490',fg:'#fff',ic:'wc'},aed:{bg:'#c62828',fg:'#fff',ic:'heart'},halls:{bg:'#0d3b78',fg:'#fff',ic:'board'},clock:{bg:'#F25A0C',fg:'#fff',ic:'clock'}};
 const PLACE_TILE={entr:'entr',help:'help',food:'food',lib:'lib',quiet:'quiet',wc:'wc',aed:'aed',halls:'halls'};
 const tileHtml=k=>{const s=TILE[k]||TILE.link;return `<span class="ltile${s.line?' line':''}" style="background:${s.bg};color:${s.fg}" aria-hidden="true">${s.ic?svgi(s.ic):s.ch}</span>`;};
 const ext=(href,title,desc,tile='link')=>{const web=/^https?:/.test(href);return `<a class="item link" href="${href}" ${web?'target="_blank" rel="noopener"':''}>${tileHtml(tile)}<span><span class="t">${esc(title)}</span>${desc?`<br><span class="s">${esc(desc)}</span>`:''}</span>${web?`<span class="lext" title="${esc(t('web'))}">${svgi('ext',18)}</span>`:`<span class="lact ${tile}">${svgi(tile,15)}${esc(tile==='phone'?t('call'):t('email'))}</span>`}</a>`;};
@@ -839,7 +839,7 @@ function el(n,a={},p){const e=document.createElementNS(NS,n);for(const k in a)e.
    so it is clear which floor tab belongs to which steps. Start floor = green, destination floor = orange. */
 const MID_COLS=['#2563eb','#7c3aed','#0891b2'];
 function routeFloors(){return route&&!route.same?[...new Set(route.segs.map(s=>s.fk))]:[];}
-function floorColor(fk){const L=routeFloors(),i=L.indexOf(fk);if(i<0)return null;if(i===0)return '#1f8a5b';if(i===L.length-1)return '#ff4900';return MID_COLS[(i-1)%MID_COLS.length];}
+function floorColor(fk){const L=routeFloors(),i=L.indexOf(fk);if(i<0)return null;if(i===0)return '#1f8a5b';if(i===L.length-1)return '#F25A0C';return MID_COLS[(i-1)%MID_COLS.length];}
 function renderMapBar(){
   const cs=document.getElementById('campSeg'),bs=document.getElementById('bldSeg'),fs=document.getElementById('floorSeg');
   cs.innerHTML=['vas','esk'].map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===campus}">${t(c)}</button>`).join('');
