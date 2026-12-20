@@ -12,7 +12,7 @@ Unofficial student prototype for **MDU Campus Västerås**. One codebase that ru
 - **Languages:** English and Swedish, picked from the phone's language.
 - **Privacy:** no account, no server, no tracking. Schedules are stored on the device only.
 
-> Not affiliated with or published by Mälardalen University.
+> **Unofficial version.** MDU Navigator is an independent student project. It is not affiliated with, endorsed by or published by Mälardalen University (Mälardalens universitet). The university's name is used only to say which campuses the app covers, and the app does not use the university's official logo.
 
 ## Project layout
 
@@ -48,7 +48,14 @@ After any change in `www/`, run `npx cap sync` again. When you change files in `
 - **Web / iPhone without a Mac:** enable GitHub Pages (Settings → Pages → Source: *GitHub Actions*). The *Web version* workflow publishes `www/`. On iPhone, open the link in Safari → Share → **Add to Home Screen**.
 
 ## Logo
-The official MDU logo is in `www/img/university-logo.png` and is shown in the header (added at MDU's request). To change it, replace that file; the app picks it up automatically.
+The app has its own logo: two orange arches that meet, with a navy dot between them for your destination. It is an unofficial design made for this project and is not the university's logo.
+
+- Header: inline SVG in `www/index.html` (element `#mark`).
+- App icons and splash screens: source files in `resources/`. After changing them, run `npm run icons`, then `npx cap sync`.
+- Web app icons: `www/icons/`.
+- Colours: orange `#F25A0C`, navy `#0D1321`.
+
+The official university logo is not included. Only add it (as `www/img/university-logo.png`) if Mälardalen University gives written permission.
 
 ## Known limits
 - Corridors are simplified, especially in Eskilstuna and T Block. The exam hall and T Block floor 3 are map-only.

@@ -12,10 +12,10 @@
     }
   },
   "android": {
-    "backgroundColor": "#ff4900"
+    "backgroundColor": "#F25A0C"
   },
   "ios": {
-    "backgroundColor": "#ff4900",
+    "backgroundColor": "#F25A0C",
     "contentInset": "never"
   }
 }
