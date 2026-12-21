@@ -120,7 +120,7 @@ nav button[aria-selected="true"]{color:var(--accent);font-weight:600}
 
 .row.wrap{flex-wrap:wrap}
 .cdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:7px;vertical-align:1px;flex:none}
-.card.deadline{border-left:4px solid var(--brand)}
+.card.deadline{border-left:7px solid var(--brand)}
 .tag.dl{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:600}
 .item.course{grid-template-columns:auto 1fr auto}
 .pill.ok{background:var(--ok-soft);color:var(--ok)}
@@ -233,7 +233,7 @@ button.grab::after{content:"";position:absolute;inset:-14px -30px}
 .evday{font-size:12px;font-weight:700;color:var(--muted);text-transform:none;padding:12px 0 4px;border-bottom:1px solid var(--line)}
 .evday:first-child{padding-top:8px}
 .item.ev{grid-template-columns:52px minmax(0,1fr);align-items:start;column-gap:12px;padding:10px 0 10px 12px;position:relative}
-.item.ev::before{content:"";position:absolute;inset-inline-start:0;top:12px;bottom:12px;width:4px;border-radius:4px;background:var(--cc)}
+.item.ev::before{content:"";position:absolute;inset-inline-start:0;top:8px;bottom:8px;width:7px;border-radius:6px;background:var(--cc)}
 .evtime{display:flex;flex-direction:column;font-variant-numeric:tabular-nums;line-height:1.25}
 .evtime b{font-size:15px;color:var(--ink)}
 .evtime span{font-size:12px;color:var(--muted)}
@@ -358,3 +358,11 @@ details > summary{min-height:44px}
 .note.unoff{margin-top:18px;text-align:center;font-size:12px;opacity:.75}
 /* subtitle on two lines: "For MDU students" / "Västerås · Eskilstuna" */
 header h1 small{white-space:pre-line;line-height:1.25;overflow:visible}
+
+/* course colour: a thick band on top of the session card, with a soft tint under it */
+.card.next{border-top:7px solid var(--cc);background:linear-gradient(to bottom,color-mix(in srgb,var(--cc) 11%,var(--surface)),var(--surface) 90px)}
+/* week strip: days with classes show the date in the course colour */
+.wd:not(.on) b.hasc{color:var(--dc)}
+/* Places tab: raised, glossy icon tiles */
+.ltile.p3d{border-radius:12px;background-image:linear-gradient(155deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.08) 46%,rgba(0,0,0,.2) 100%);box-shadow:0 4px 8px -2px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.18)}
+.ltile.p3d svg{filter:drop-shadow(0 1.5px 1px rgba(0,0,0,.35))}

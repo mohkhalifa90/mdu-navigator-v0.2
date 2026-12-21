@@ -520,13 +520,14 @@ const TILE={
   food:{bg:'#8d6e63',fg:'#fff',ic:'food'},
   link:{bg:"var(--bg)",fg:"var(--ink)",ic:"link",line:true},
   entr:{bg:'#1f8a5b',fg:'#fff',ic:'door'},help:{bg:'#2563eb',fg:'#fff',ic:'info'},quiet:{bg:'#6d4bc4',fg:'#fff',ic:'moon'},
-  wc:{bg:'#0e7490',fg:'#fff',ic:'wc'},aed:{bg:'#c62828',fg:'#fff',ic:'heart'},halls:{bg:'#0d3b78',fg:'#fff',ic:'board'},clock:{bg:'#F25A0C',fg:'#fff',ic:'clock'}};
+  wc:{bg:'#0e7490',fg:'#fff',ic:'wc'},aed:{bg:'#00a651',fg:'#fff',raw:'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M11 21.2 3.6 14A4.7 4.7 0 0 1 10.9 8l.1.2.1-.2a4.7 4.7 0 0 1 7.3 6Z" fill="#fff"/><path d="M11.9 10.2 8.9 14.6h2.4l-.9 3.6 3.3-4.8h-2.4z" fill="#00a651"/><path d="M18.2 2.5h1.9v2.3h2.3v1.9h-2.3V9h-1.9V6.7h-2.3V4.8h2.3z" fill="#fff"/></svg>'},halls:{bg:'#0d3b78',fg:'#fff',ic:'board'},clock:{bg:'#F25A0C',fg:'#fff',ic:'clock'}};
 const PLACE_TILE={entr:'entr',help:'help',food:'food',lib:'lib',quiet:'quiet',wc:'wc',aed:'aed',halls:'halls'};
-const tileHtml=k=>{const s=TILE[k]||TILE.link;return `<span class="ltile${s.line?' line':''}" style="background:${s.bg};color:${s.fg}" aria-hidden="true">${s.ic?svgi(s.ic):s.ch}</span>`;};
+// d3 = the raised, glossy tile used in the Places tab
+const tileHtml=(k,d3)=>{const s=TILE[k]||TILE.link;return `<span class="ltile${s.line?' line':''}${d3?' p3d':''}" style="background-color:${s.bg};color:${s.fg}" aria-hidden="true">${s.raw||(s.ic?svgi(s.ic):s.ch)}</span>`;};
 const ext=(href,title,desc,tile='link')=>{const web=/^https?:/.test(href);return `<a class="item link" href="${href}" ${web?'target="_blank" rel="noopener"':''}>${tileHtml(tile)}<span><span class="t">${esc(title)}</span>${desc?`<br><span class="s">${esc(desc)}</span>`:''}</span>${web?`<span class="lext" title="${esc(t('web'))}">${svgi('ext',18)}</span>`:`<span class="lact ${tile}">${svgi(tile,15)}${esc(tile==='phone'?t('call'):t('email'))}</span>`}</a>`;};
 const phoneRow=(label,n)=>ext(tel(n),label,n,'phone');
 const mailRow=(label,m)=>ext('mailto:'+m,label,m,'mail');
-const APP_VERSION='0.9.3', FEEDBACK_MAIL='Mai25021@student.mdu.se';
+const APP_VERSION='0.9.4', FEEDBACK_MAIL='Mai25021@student.mdu.se';
 const footNote=()=>`<p class="note unoff">${t('unofficial')}<br>${t('copy',{y:new Date().getFullYear()})}</p>`;
 function mapBtn(code){const r=BYCODE.get(norm(code));return r?`<button class="ghost small" type="button" data-room="${esc(r.key)}">${t('showMap')}: <span class="code">${esc(code)}</span></button>`:'';}
 const det=(title,body,open)=>`<details class="card fold"${open?' open':''}><summary>${esc(title)}</summary><div class="foldbody">${body}</div></details>`;
@@ -636,7 +637,7 @@ function heroCard(e,i,now,prevSess){
     if(a&&b&&a.key!==b.key){const m=walkMins(a,b),g=Math.round((e.start-prevSess.end)/60000);
       if(m!=null&&g>=0&&g<=90)walk=`<div class="walkline ${m+3>g?'tight':''}">🚶 ${m+3>g?`<b>${t('tight')}!</b> `:''}${t('walkFrom',{m,r:esc(a.id),g})}</div>`;}}
   const pct=Math.round(100*(now-e.start)/(e.end-e.start));
-  return `<article class="card next" style="border-top:4px solid ${COLORS[e.color%COLORS.length]}"><div class="row"><span class="eyebrow" style="flex:1">${label}</span>${live?`<span class="pill live">${t('endsIn')} ${fmtRel(e.end)}</span>`:`<span class="rel">${t('inX')} ${fmtRel(e.start)}</span>`}</div>
+  return `<article class="card next" style="--cc:${COLORS[e.color%COLORS.length]}"><div class="row"><span class="eyebrow" style="flex:1">${label}</span>${live?`<span class="pill live">${t('endsIn')} ${fmtRel(e.end)}</span>`:`<span class="rel">${t('inX')} ${fmtRel(e.start)}</span>`}</div>
       <h2>${dot(e.color)}${esc(e.moment||e.course)}</h2><div class="muted small">${esc(e.moment?e.course:'')}${c?` · ${t(c)}`:''}</div>
       <div class="when" style="margin-top:8px">${fmtDay(e.start)} · <span class="code" style="font-weight:500">${fmtTime(e.start)}–${fmtTime(e.end)}</span></div>
       ${live?`<div class="prog" role="progressbar" aria-label="${t('progress')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${Math.min(100,Math.max(2,pct))}%;background:${COLORS[e.color%COLORS.length]}"></span></div><div class="progl"><span>${fmtTime(e.start)}</span><span>${t('progDone',{p:pct})}</span><span>${fmtTime(e.end)}</span></div>`:''}
@@ -651,7 +652,7 @@ function weekStrip(evs,today,sel){
   for(let k=0;k<7;k++){const x=new Date(mon);x.setDate(mon.getDate()+k);const key=dayKey(x.getTime());
     const n=evs.filter(e=>!e.deadline&&dayKey(e.start)===key).length;
     const lab=new Intl.DateTimeFormat(loc(),{weekday:'short'}).format(x).replace('.','');
-    h+=`<button type="button" class="wd ${key===sel?'on':''} ${key===today?'today':''}" data-day="${key}" aria-pressed="${key===sel}" aria-label="${esc(fmtDay(x.getTime()))}, ${t('sessions',{n})}"><span>${esc(lab)}</span><b>${x.getDate()}</b><span class="wdots">${(cols.get(key)||[]).slice(0,3).map(c=>`<i style="background:${COLORS[c%COLORS.length]}"></i>`).join('')}</span></button>`;}
+    h+=`<button type="button" class="wd ${key===sel?'on':''} ${key===today?'today':''}" data-day="${key}" aria-pressed="${key===sel}" aria-label="${esc(fmtDay(x.getTime()))}, ${t('sessions',{n})}"><span>${esc(lab)}</span><b${(cols.get(key)||[]).length?` class="hasc" style="--dc:${COLORS[cols.get(key)[0]%COLORS.length]}"`:''}>${x.getDate()}</b><span class="wdots">${(cols.get(key)||[]).slice(0,3).map(c=>`<i style="background:${COLORS[c%COLORS.length]}"></i>`).join('')}</span></button>`;}
   return h+`</div></div>`;
 }
 var EVL=[];
@@ -786,7 +787,7 @@ function renderPlaces(){
   const el=document.getElementById('v-places');
   const o=openState();
   let h=`<div class="seg big" role="group">${['vas','esk'].map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===campus}">${t(c)}</button>`).join('')}</div>
-   <div class="card"><div class="row">${tileHtml('clock')}<span class="eyebrow" style="flex:1">${t('hoursT')}</span><span class="pill ${o.open?'ok':'off'}">${o.open?t('openNow'):t('closedNow')}</span></div>
+   <div class="card"><div class="row">${tileHtml('clock',1)}<span class="eyebrow" style="flex:1">${t('hoursT')}</span><span class="pill ${o.open?'ok':'off'}">${o.open?t('openNow'):t('closedNow')}</span></div>
    <p class="small" style="margin:8px 0 0">${o.open?t('openUntil',{t:o.until}):t('opensAt',{d:o.day,t:o.at})}</p>
    <table class="hours"><tr><th colspan="2">${t('hStudents')}</th></tr><tr><td>${t('hWeekdays')}</td><td class="code">05:30–22:00</td></tr><tr><td>${t('hWeekend')}</td><td class="code">06:30–22:00</td></tr>
    <tr><th colspan="2">${t('hComputer')}</th></tr><tr><td>${t('hEveryDay')}</td><td class="code">07:00–22:00</td></tr>
@@ -794,7 +795,7 @@ function renderPlaces(){
   const groups=[['entr',r=>r.kind==='entr'],['help',r=>r.kind==='help'||r.kind==='office'],['food',r=>r.kind==='cafe'||r.kind==='food'],['lib',r=>r.kind==='lib'],['quiet',r=>r.kind==='quiet'],['wc',r=>r.kind==='wc'],['aed',r=>r.kind==='aed'],
     ['halls',r=>!r.kind&&/^[A-Z][a-zé]/.test(r.id)]];
   h+=groups.map(([k,f])=>{const L=ROOMS.filter(r=>r.campus===campus&&f(r));if(!L.length)return'';
-    return `<div class="card cat"><h3 class="cath">${tileHtml(PLACE_TILE[k])}<span style="flex:1">${t(k)}</span><span class="cnt">${L.length}</span></h3><div class="list">${L.map(itemRow).join('')}</div></div>`}).join('')+`<p class="note">${t('dataNote')}</p>`;
+    return `<div class="card cat"><h3 class="cath">${tileHtml(PLACE_TILE[k],1)}<span style="flex:1">${t(k)}</span><span class="cnt">${L.length}</span></h3><div class="list">${L.map(itemRow).join('')}</div></div>`}).join('')+`<p class="note">${t('dataNote')}</p>`;
   el.innerHTML=h;
   el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{setCampus(b.dataset.c);renderPlaces();});
   el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>goRoom(BYKEY.get(b.dataset.k)));
@@ -847,7 +848,8 @@ function el(n,a={},p){const e=document.createElementNS(NS,n);for(const k in a)e.
 /* Each floor on the route gets a colour; the floor tab and the step numbers use the same colour,
    so it is clear which floor tab belongs to which steps. Start floor = green, destination floor = orange. */
 const MID_COLS=['#2563eb','#7c3aed','#0891b2'];
-function routeFloors(){return route&&!route.same?[...new Set(route.segs.map(s=>s.fk))]:[];}
+// a floor the route only passes through in the lift or stairwell (one point, not start or end) is not marked as a route floor
+function routeFloors(){return route&&!route.same?[...new Set(route.segs.filter((s,i,A)=>i===0||i===A.length-1||s.pts.length>1).map(s=>s.fk))]:[];}
 function floorColor(fk){const L=routeFloors(),i=L.indexOf(fk);if(i<0)return null;if(i===0)return '#1f8a5b';if(i===L.length-1)return '#F25A0C';return MID_COLS[(i-1)%MID_COLS.length];}
 function renderMapBar(){
   const cs=document.getElementById('campSeg'),bs=document.getElementById('bldSeg'),fs=document.getElementById('floorSeg');
@@ -1119,7 +1121,9 @@ function renderSheet(){
   const ind=sh.querySelector('#indoor');ind&&(ind.onchange=()=>{AVOID_OUT=ind.checked;store.set('mdu.indoor',AVOID_OUT);computeRoute();showRoute();});
   const sh2=sh.querySelector('#setHere');sh2&&(sh2.onclick=()=>{const r=target;target=null;route=null;setStart({type:'room',key:r.key});toast(t('startSet',{r:dn(r)}));});
   sh.querySelectorAll('[data-tg]').forEach(b=>b.onclick=e=>{e.stopPropagation();buzz();const i=+b.dataset.tg;OPEN_TURNS.has(i)?OPEN_TURNS.delete(i):OPEN_TURNS.add(i);renderSheet();});
-  sh.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{buzz();curStep=+b.dataset.step;const s=route.steps[curStep];floor=s.fk;bld=s.fk[0];renderMap();renderSheet();fitRoute();});
+  sh.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{buzz();curStep=+b.dataset.step;const s=route.steps[curStep];floor=s.fk;bld=s.fk[0];renderMap();renderSheet();
+    // step 1 zooms in on the starting point; the other steps show that floor's whole walk
+    const p0=curStep===0&&route.segs[0]&&route.segs[0].pts[0];if(p0)fitBox(p0.x-45,p0.y-45,p0.x+45,p0.y+45,10);else fitRoute();});
 }
 /* Bottom sheet: drag the handle down (or tap it) to shrink it to one line and see the whole map; drag up or tap "Show steps" to open it again. */
 var sheetMin=false;
