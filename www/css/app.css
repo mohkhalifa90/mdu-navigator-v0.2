@@ -354,3 +354,5 @@ details > summary{min-height:44px}
 .iossteps li::marker{font-weight:800;color:var(--accent,#d63c00)}
 .iossteps .shareic{width:18px;height:18px;vertical-align:-3px;color:#0a84ff;pointer-events:none}
 .a2hs .shareic{width:18px;height:18px;vertical-align:-3px;color:#0a84ff;pointer-events:none}
+
+.note.unoff{margin-top:18px;text-align:center;font-size:12px;opacity:.75}
