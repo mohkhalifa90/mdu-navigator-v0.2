@@ -1,4 +1,4 @@
-# MDU Navigator
+# Campus Navigator
 
 Unofficial student prototype for **MDU Campus Västerås**. One codebase that runs as an **Android app**, an **iPhone app** and a **web app** (PWA).
 
@@ -12,7 +12,7 @@ Unofficial student prototype for **MDU Campus Västerås**. One codebase that ru
 - **Languages:** English and Swedish, picked from the phone's language.
 - **Privacy:** no account, no server, no tracking. Schedules are stored on the device only.
 
-> **Unofficial version.** MDU Navigator is an independent student project. It is not affiliated with, endorsed by or published by Mälardalen University (Mälardalens universitet). The university's name is used only to say which campuses the app covers, and the app does not use the university's official logo.
+> **Unofficial version.** Campus Navigator is an independent student project. It is not affiliated with, endorsed by or published by Mälardalen University (Mälardalens universitet). The university's name is used only to say which campuses the app covers, and the app does not use the university's official logo.
 
 ## Project layout
 
@@ -69,3 +69,6 @@ Floor plans: *Lokalguide Västerås* (MDU, August 2026) and *Lokalguide Eskilstu
 
 ## KronoX links on the web version
 Browsers block the web version from reading KronoX directly, so it goes through a small free Cloudflare Worker (`cloudflare-worker.js`, deployed at https://mdu-kronox.maimoha-hess94.workers.dev/). It only forwards KronoX iCal links from webbschema.mdu.se and stores nothing. The Android/iOS app reads KronoX directly and does not use it. The address is set in `ICS_PROXY` in `www/js/app.js`.
+
+---
+© 2026 Mohamed Ali. Designed and built by Mohamed Ali. Feedback: Mai25021@student.mdu.se

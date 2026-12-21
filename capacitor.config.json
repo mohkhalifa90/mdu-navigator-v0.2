@@ -1,6 +1,6 @@
 {
   "appId": "com.studentproject.mdunavigator",
-  "appName": "MDU Navigator",
+  "appName": "Campus Navigator",
   "webDir": "www",
   "plugins": {
     "CapacitorHttp": {

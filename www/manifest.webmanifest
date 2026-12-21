@@ -1,6 +1,6 @@
 {
-  "name": "MDU Navigator",
-  "short_name": "MDU Nav",
+  "name": "Campus Navigator",
+  "short_name": "Campus Nav",
   "description": "Rooms, routes, your next lecture and the MDU bus for Campus Västerås and Eskilstuna (unofficial student prototype).",
   "start_url": "./",
   "scope": "./",
