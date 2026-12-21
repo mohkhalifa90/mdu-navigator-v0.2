@@ -21,7 +21,7 @@ const T = {
   outStep:'Go OUT of the building through “{from}” (red “Go out here” tag on the map), walk outside and go in through “{to}” (about 1 min)',cancel:'Cancel',close:'Close',sameSpot:'You’re already there.',
   wc:'Toilets',food:'Food & café',quiet:'Quiet spaces',help:'Help & service',aed:'Defibrillators',halls:'Named halls',lib:'Library',entr:'Entrances',
   stairsBy:'the stairs by {r}',stSpiral:'the spiral stairs in the middle',stUA:'the north-west stairs',stUB:'the west stairs (middle)',stUC:'the south-west stairs',stUE:'the east stairs',stUT:'the stairs in front of the library (by U2-273)',stUL:'the stairs inside the University Library',stUTB:'the stairs inside T Block (north-west corner)',
-  stEW:'the Västra länken stairwell',stEE:'the Östra länken stairwell',stEC:'the lifts by Studenttorget',stES:'the lift by the C building',
+  stEW:'the Västra länken stairs and lifts',stEE:'the Östra länken stairs and lifts',stEC:'the lifts by Studenttorget',stES:'the lift by the C building',
   ent_rw:'R Block main entrance (floor 1)',ent_rn:'R Block entrance by R1-121',ent_re:'R Block entrance by R1-452',ent_rs:'R Block entrance by R1-152',
   ent_uw:'U Block entrance (floor 1)',ent_un:'Entrance between T and U (north side)',ent_us:'Entrance between T and U (south side)',
   ent_em:'Main entrance, Hamngatan 15',ent_ew:'Entrance on Bruksgatan',ent_ee:'Entrance on Drottninggatan',
@@ -66,7 +66,7 @@ const T = {
   outStep:'Gå UT ur byggnaden genom ”{from}” (röd ”Gå ut här” på kartan), gå utomhus och in genom ”{to}” (cirka 1 min)',cancel:'Avbryt',close:'Stäng',sameSpot:'Du är redan där.',
   wc:'Toaletter',food:'Mat och café',quiet:'Lugna platser',help:'Hjälp och service',aed:'Hjärtstartare',halls:'Salar med namn',lib:'Bibliotek',entr:'Entréer',
   stairsBy:'trappan vid {r}',stSpiral:'spiraltrappan i mitten',stUA:'trappan i nordväst',stUB:'västra trappan (mitten)',stUC:'trappan i sydväst',stUE:'östra trappan',stUT:'trappan framför biblioteket (vid U2-273)',stUL:'trappan inne i Universitetsbiblioteket',stUTB:'trappan inne i hus T (nordvästra hörnet)',
-  stEW:'trapphuset Västra länken',stEE:'trapphuset Östra länken',stEC:'hissarna vid Studenttorget',stES:'hissen vid C-huset',
+  stEW:'trapphuset och hissarna vid Västra länken',stEE:'trapphuset och hissarna vid Östra länken',stEC:'hissarna vid Studenttorget',stES:'hissen vid C-huset',
   ent_rw:'Hus R huvudentré (plan 1)',ent_rn:'Hus R entré vid R1-121',ent_re:'Hus R entré vid R1-452',ent_rs:'Hus R entré vid R1-152',
   ent_uw:'Hus U entré (plan 1)',ent_un:'Entrén mellan T och U (norra sidan)',ent_us:'Entrén mellan T och U (södra sidan)',
   ent_em:'Huvudentrén, Hamngatan 15',ent_ew:'Entrén på Bruksgatan',ent_ee:'Entrén på Drottninggatan',
@@ -527,7 +527,7 @@ const tileHtml=(k,d3)=>{const s=TILE[k]||TILE.link;return `<span class="ltile${s
 const ext=(href,title,desc,tile='link')=>{const web=/^https?:/.test(href);return `<a class="item link" href="${href}" ${web?'target="_blank" rel="noopener"':''}>${tileHtml(tile)}<span><span class="t">${esc(title)}</span>${desc?`<br><span class="s">${esc(desc)}</span>`:''}</span>${web?`<span class="lext" title="${esc(t('web'))}">${svgi('ext',18)}</span>`:`<span class="lact ${tile}">${svgi(tile,15)}${esc(tile==='phone'?t('call'):t('email'))}</span>`}</a>`;};
 const phoneRow=(label,n)=>ext(tel(n),label,n,'phone');
 const mailRow=(label,m)=>ext('mailto:'+m,label,m,'mail');
-const APP_VERSION='0.9.4', FEEDBACK_MAIL='Mai25021@student.mdu.se';
+const APP_VERSION='0.9.5', FEEDBACK_MAIL='Mai25021@student.mdu.se';
 const footNote=()=>`<p class="note unoff">${t('unofficial')}<br>${t('copy',{y:new Date().getFullYear()})}</p>`;
 function mapBtn(code){const r=BYCODE.get(norm(code));return r?`<button class="ghost small" type="button" data-room="${esc(r.key)}">${t('showMap')}: <span class="code">${esc(code)}</span></button>`:'';}
 const det=(title,body,open)=>`<details class="card fold"${open?' open':''}><summary>${esc(title)}</summary><div class="foldbody">${body}</div></details>`;
