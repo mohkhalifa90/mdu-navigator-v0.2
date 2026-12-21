@@ -71,4 +71,4 @@ Floor plans: *Lokalguide Västerås* (MDU, August 2026) and *Lokalguide Eskilstu
 Browsers block the web version from reading KronoX directly, so it goes through a small free Cloudflare Worker (`cloudflare-worker.js`, deployed at https://mdu-kronox.maimoha-hess94.workers.dev/). It only forwards KronoX iCal links from webbschema.mdu.se and stores nothing. The Android/iOS app reads KronoX directly and does not use it. The address is set in `ICS_PROXY` in `www/js/app.js`.
 
 ---
-© 2026 Mohamed Ali. Designed and built by Mohamed Ali. Feedback: Mai25021@student.mdu.se
+© 2026 Mohammed Ali & Salam Raei. Designed and built by Mohammed Ali and Salam Raei. Feedback: Mai25021@student.mdu.se
