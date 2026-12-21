@@ -356,3 +356,5 @@ details > summary{min-height:44px}
 .a2hs .shareic{width:18px;height:18px;vertical-align:-3px;color:#0a84ff;pointer-events:none}
 
 .note.unoff{margin-top:18px;text-align:center;font-size:12px;opacity:.75}
+/* subtitle on two lines: "For MDU students" / "Västerås · Eskilstuna" */
+header h1 small{white-space:pre-line;line-height:1.25;overflow:visible}
