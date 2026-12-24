@@ -527,7 +527,7 @@ const tileHtml=(k,d3)=>{const s=TILE[k]||TILE.link;return `<span class="ltile${s
 const ext=(href,title,desc,tile='link')=>{const web=/^https?:/.test(href);return `<a class="item link" href="${href}" ${web?'target="_blank" rel="noopener"':''}>${tileHtml(tile)}<span><span class="t">${esc(title)}</span>${desc?`<br><span class="s">${esc(desc)}</span>`:''}</span>${web?`<span class="lext" title="${esc(t('web'))}">${svgi('ext',18)}</span>`:`<span class="lact ${tile}">${svgi(tile,15)}${esc(tile==='phone'?t('call'):t('email'))}</span>`}</a>`;};
 const phoneRow=(label,n)=>ext(tel(n),label,n,'phone');
 const mailRow=(label,m)=>ext('mailto:'+m,label,m,'mail');
-const APP_VERSION='0.9.8', FEEDBACK_MAIL='Mai25021@student.mdu.se';
+const APP_VERSION='0.9.9', FEEDBACK_MAIL='Mai25021@student.mdu.se';
 const footNote=()=>`<p class="note unoff">${t('unofficial')}<br>${t('copy',{y:new Date().getFullYear()})}</p>`;
 function mapBtn(code){const r=BYCODE.get(norm(code));return r?`<button class="ghost small" type="button" data-room="${esc(r.key)}">${t('showMap')}: <span class="code">${esc(code)}</span></button>`:'';}
 const det=(title,body,open)=>`<details class="card fold"${open?' open':''}><summary>${esc(title)}</summary><div class="foldbody">${body}</div></details>`;
@@ -862,11 +862,36 @@ function renderMapBar(){
   fs.querySelectorAll('button').forEach(b=>b.onclick=()=>{floor=b.dataset.f;renderMap();renderSheet();});
   document.querySelector('.mapwrap').style.setProperty('--bar-h',document.querySelector('.mapbar').offsetHeight+'px');
 }
+// where the plan images draw a defibrillator: [x, y, size] in plan units (found by matching the AED symbol)
+const AED_MARKS={"R1":[[187.7,160.8,19.4]],"R2":[[202.9,324.4,19.4]],"U1":[[321.5,453.0,19.4]],"U2":[[367.9,266.0,19.4]],"E1":[[437.4,144.7,21.2]],"E4":[[441.3,270.2,14.6]],"X1":[[203.7,72.0,14.6]]};
 function renderMap(){
   renderMapBar();
   const f=DATA[floor];svg.innerHTML='';
   el('rect',{x:-3000,y:-3000,width:7000,height:7000,fill:'#ffffff'},svg);
   el('image',{href:f.img,x:0,y:0,width:f.w,height:f.h,preserveAspectRatio:'none'},svg);
+  // defibrillators: the plans draw them grey or dark blue; paint each one in the standard AED green so it stands out
+  for(const [x,y,z] of (AED_MARKS[floor]||[])){
+    const k=(z+1.5)/24, g=el('g',{transform:`translate(${x-12*k} ${y-12*k}) scale(${k})`},svg);
+    el('rect',{x:0,y:0,width:24,height:24,rx:4,fill:'#00a651',stroke:'#fff',"stroke-width":1.2},g);
+    el('path',{d:'M11 21.2 3.6 14A4.7 4.7 0 0 1 10.9 8l.1.2.1-.2a4.7 4.7 0 0 1 7.3 6Z',fill:'#fff'},g);
+    el('path',{d:'M11.9 10.2 8.9 14.6h2.4l-.9 3.6 3.3-4.8h-2.4z',fill:'#00a651'},g);
+    el('path',{d:'M18.2 2.5h1.9v2.3h2.3v1.9h-2.3V9h-1.9V6.7h-2.3V4.8h2.3z',fill:'#fff'},g);
+  }
+  // stairs and lifts: a small blue badge so students can see where they are (the plans draw them faintly)
+  { const G=f.graph&&f.graph.nodes||{}, onRoute=route?route.marks.filter(m=>m.fk===floor):[];
+    const kind=k=>floor[0]==='E'||floor[0]==='X'?(k==='stC'||k==='stS'?'lift':'both'):'stairs';
+    const IC={stairs:'M5 19h4v-4h4v-4h4V7h3',lift:null};
+    for(const k in G){ if(!/^st/.test(k))continue; const [x,y]=G[k];
+      if(onRoute.some(m=>Math.hypot(m.x-x,m.y-y)<10))continue;
+      const kd=kind(k), n=kd==="both"?2:1, r=6, w=n*2*r;
+      const g=el('g',{transform:`translate(${x-w/2} ${y-r})`,class:'stbadge'},svg);
+      el('rect',{x:0,y:0,width:w,height:2*r,rx:r,fill:'#2563eb',stroke:'#fff',"stroke-width":1,opacity:.92},g);
+      const draw=(ox,what)=>{const q=el('g',{transform:`translate(${ox+1.6} 1.6) scale(${(2*r-3.2)/24})`},g);
+        if(what==='stairs') el('path',{d:IC.stairs,fill:'none',stroke:'#fff',"stroke-width":2.6,"stroke-linejoin":'round',"stroke-linecap":'round'},q);
+        else{ el('rect',{x:5,y:3,width:14,height:18,rx:2,fill:'none',stroke:'#fff',"stroke-width":2.2},q);
+          el('path',{d:'M12 6.5 15 10H9z M12 17.5 9 14h6z',fill:'#fff'},q);} };
+      if(kd==='both'){draw(0,'stairs');draw(2*r,'lift');} else draw(0,kd);
+    } }
   if(route){
     for(const s of route.segs.filter(s=>s.fk===floor)){
       const pts=s.pts.map(p=>p.x+','+p.y).join(' ');
