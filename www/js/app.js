@@ -527,7 +527,7 @@ const tileHtml=(k,d3)=>{const s=TILE[k]||TILE.link;return `<span class="ltile${s
 const ext=(href,title,desc,tile='link')=>{const web=/^https?:/.test(href);return `<a class="item link" href="${href}" ${web?'target="_blank" rel="noopener"':''}>${tileHtml(tile)}<span><span class="t">${esc(title)}</span>${desc?`<br><span class="s">${esc(desc)}</span>`:''}</span>${web?`<span class="lext" title="${esc(t('web'))}">${svgi('ext',18)}</span>`:`<span class="lact ${tile}">${svgi(tile,15)}${esc(tile==='phone'?t('call'):t('email'))}</span>`}</a>`;};
 const phoneRow=(label,n)=>ext(tel(n),label,n,'phone');
 const mailRow=(label,m)=>ext('mailto:'+m,label,m,'mail');
-const APP_VERSION='1.0.0', FEEDBACK_MAIL='Mai25021@student.mdu.se';
+const APP_VERSION='1.0.1', FEEDBACK_MAIL='Mai25021@student.mdu.se';
 const footNote=()=>`<p class="note unoff">${t('unofficial')}<br>${t('copy',{y:new Date().getFullYear()})}</p>`;
 function mapBtn(code){const r=BYCODE.get(norm(code));return r?`<button class="ghost small" type="button" data-room="${esc(r.key)}">${t('showMap')}: <span class="code">${esc(code)}</span></button>`:'';}
 const det=(title,body,open)=>`<details class="card fold"${open?' open':''}><summary>${esc(title)}</summary><div class="foldbody">${body}</div></details>`;
@@ -863,8 +863,8 @@ function renderMapBar(){
   document.querySelector('.mapwrap').style.setProperty('--bar-h',document.querySelector('.mapbar').offsetHeight+'px');
 }
 // map layers: places drawn on the plans (the student can switch each kind on or off)
-const LAYERS=['food','help','lib','wc','aed','stairs'];
-let LAY=Object.assign({food:1,help:1,lib:1,wc:1,aed:1,stairs:1},store.get('mdu.layers')||{});
+const LAYERS=['entr','food','help','lib','wc','aed','stairs'];
+let LAY=Object.assign({entr:1,food:1,help:1,lib:1,wc:1,aed:1,stairs:1},store.get('mdu.layers')||{});
 // what each place looks like on the map: colour + icon
 const PLACE_STYLE=r=>{
   if(r.kind==='lib') return {lay:'lib',bg:'#8b5a2b',ic:'book'};
@@ -874,7 +874,7 @@ const PLACE_STYLE=r=>{
   if(r.kind==='help'&&/student cent|studenttorget/i.test(r.id)) return {lay:'help',bg:'#F25A0C',ic:'people'};
   if(r.kind==='help') return {lay:'help',bg:'#2563eb',ic:'info'};
   return null;};
-const MAP_IC={cross:'<path d="M12 5v14M5 12h14" stroke-width="3.2"/>',people:'<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 13.6A4.5 4.5 0 0 1 21 18"/>'};
+const MAP_IC={door:'<path d="M3 21h18M6 21V4h9v17"/><path d="M15 6l4 1.5V21"/><circle cx="12.3" cy="12.5" r="1" fill="#fff"/>',cross:'<path d="M12 5v14M5 12h14" stroke-width="3.2"/>',people:'<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 13.6A4.5 4.5 0 0 1 21 18"/>'};
 // big shared spaces get a soft colour wash over their whole area (outlines traced from the plans)
 const AREAS={"E1":[["Restaurang",[[551.0,249.6],[538.4,247.0],[540.2,236.0],[536.2,232.8],[530.0,235.4],[530.2,247.2],[518.0,246.8],[519.4,224.6],[516.8,219.4],[519.2,211.6],[515.2,208.4],[510.2,209.6],[507.8,215.4],[508.0,254.2],[499.6,247.0],[486.0,247.4],[478.0,256.0],[472.8,255.8],[475.6,250.8],[472.2,247.2],[445.6,247.2],[442.8,250.2],[443.0,258.0],[452.0,262.6],[444.4,263.6],[444.2,274.6],[441.4,274.2],[441.8,233.8],[431.6,232.2],[428.6,238.0],[424.0,232.0],[412.0,232.2],[409.2,235.2],[411.6,271.8],[416.0,273.6],[419.8,301.6],[492.6,302.2],[494.2,316.2],[499.2,320.6],[503.8,318.0],[505.0,304.0],[520.6,301.8],[520.8,293.4],[554.2,292.2],[553.0,275.2],[521.8,274.6],[523.0,267.6],[529.8,264.8],[529.0,257.6],[533.2,255.0],[544.0,257.2],[550.6,253.2]]]],"U1":[["Restaurant Rosenhill",[[365.0,537.6],[364.2,548.2],[353.2,550.4],[353.6,613.8],[364.0,614.8],[365.8,626.0],[379.8,626.2],[380.2,637.8],[445.2,637.6],[445.0,538.4]]],["University Library",[[67.4,506.2],[68.0,630.2],[152.6,630.6],[157.4,618.6],[168.4,619.8],[170.2,613.4],[186.8,612.4],[186.2,547.6],[191.8,543.6],[187.2,536.6],[186.2,505.6],[173.0,505.2],[168.0,492.2],[140.8,492.2],[137.8,500.6],[129.8,500.4],[128.0,504.0],[124.2,500.0],[108.0,499.0],[103.8,504.2],[102.6,499.0],[93.2,498.2],[92.4,494.2],[86.6,491.4],[83.6,493.4],[81.2,505.2]]],["Lunch area",[[292.6,42.6],[292.0,57.8],[304.6,59.2],[304.2,68.4],[291.6,70.2],[292.6,84.6],[345.0,85.0],[349.6,88.6],[350.2,149.0],[361.8,150.4],[362.4,74.4],[369.4,70.4],[374.0,72.6],[376.0,69.8],[373.4,64.4],[362.4,63.8],[362.0,42.6]]],["Student Centre",[[381.8,446.2],[375.4,449.2],[375.6,517.0],[395.0,519.2],[397.4,517.4],[397.4,491.2],[408.0,490.8],[411.4,485.6],[402.2,483.2],[395.6,476.8],[390.4,485.0],[390.0,449.2]]]],"U2":[["University Library",[[103.8,484.6],[102.6,501.2],[88.6,499.0],[85.4,502.4],[86.4,539.8],[169.8,540.2],[170.2,544.2],[162.6,541.0],[126.6,541.0],[124.0,544.6],[119.4,541.0],[88.6,541.0],[78.8,544.8],[77.8,564.2],[85.2,566.4],[77.8,568.6],[77.8,585.4],[85.2,588.8],[77.8,591.0],[77.8,607.8],[85.2,611.0],[77.8,613.2],[78.2,630.2],[81.8,632.8],[97.6,632.6],[100.8,625.6],[102.4,631.6],[119.0,631.8],[123.0,625.6],[124.6,632.6],[142.4,632.8],[145.4,625.6],[147.0,632.6],[163.6,632.8],[167.8,625.6],[169.4,631.6],[187.4,631.4],[188.8,620.2],[176.4,625.6],[171.6,620.2],[169.8,608.2],[172.4,608.4],[172.4,617.0],[175.4,618.8],[178.2,608.0],[204.0,606.2],[202.6,500.0],[189.6,499.0],[187.8,488.4],[170.0,488.2],[167.6,490.0],[168.0,501.2],[164.4,501.2],[164.2,489.6],[159.2,487.2],[156.0,489.4],[155.8,501.2],[153.4,496.4],[147.4,496.2],[144.2,500.2],[142.6,495.8],[125.6,494.6],[121.6,501.4],[121.4,495.4],[114.6,494.0],[111.2,501.2],[111.0,487.0]]]],"E2":[["University Library",[[446.0,97.4],[444.0,106.0],[451.8,107.2],[451.8,110.8],[445.6,110.2],[443.8,117.8],[446.6,120.8],[452.4,119.4],[452.4,123.6],[445.6,123.0],[443.8,130.4],[446.6,133.4],[452.0,132.4],[448.0,141.2],[452.6,144.6],[452.6,148.6],[444.6,147.0],[442.8,154.8],[445.8,158.0],[452.8,157.4],[450.0,169.6],[457.0,176.4],[461.6,176.4],[467.4,171.0],[466.4,151.8],[472.0,151.2],[474.0,144.4],[496.6,146.2],[502.2,141.4],[497.0,136.0],[508.4,132.4],[508.6,136.4],[504.4,139.8],[508.4,144.6],[507.6,155.4],[499.4,160.0],[501.6,171.0],[500.2,173.2],[489.8,170.4],[485.8,173.6],[486.4,185.8],[492.4,188.6],[488.6,190.6],[485.8,199.0],[491.2,208.4],[486.4,211.2],[485.8,216.0],[490.2,221.0],[497.2,220.6],[505.8,211.2],[506.4,205.6],[512.4,209.0],[516.6,204.6],[514.2,194.6],[517.2,187.2],[516.4,176.2],[519.6,172.8],[519.6,131.0],[516.4,127.6],[514.8,100.2],[494.8,96.6],[474.0,98.8],[469.8,95.2]]]],"R1":[["Lunch area",[[154.4,336.4],[101.2,354.6],[104.6,382.6],[96.8,408.4],[116.2,416.2],[117.2,429.6],[129.8,430.6],[129.6,474.2],[132.0,476.0],[160.4,474.2],[160.0,421.4],[146.0,419.2],[146.0,360.8],[160.0,358.6],[156.4,346.0],[160.0,341.0]]]],"E4":[["Student Health",[[385.0,217.2],[383.6,234.8],[393.4,236.4],[394.8,218.8]]]]};
 // the connecting corridor between U (floor 2) and R (floor 3): where it leaves each plan, and where it leads
@@ -924,6 +924,17 @@ function renderMap(){
     el('rect',{x:-w/2,y:-4.2,width:w,height:8.4,rx:4.2,fill:'#fff',stroke:st.bg,"stroke-width":.8,opacity:.95},lb);
     const tx=el('text',{x:0,y:.4,"text-anchor":'middle',"dominant-baseline":'middle',"font-size":fs,"font-weight":700,fill:'#1f2937'},lb);tx.textContent=nm;
   }
+  // entrances: a green door badge with the entrance name once zoomed in
+  if(LAY.entr){ const sp=startPoint();
+    for(const [id,lbl] of [...ENTR.vas,...ENTR.esk]){ const P=POS.get(id); if(!P||P.fk!==floor)continue;
+      if(sp&&sp.fk===floor&&Math.hypot(sp.x-P.x,sp.y-P.y)<4&&target)continue;
+      const g=el('g',{transform:`translate(${P.x} ${P.y})`,class:'pmark'},svg);
+      el('rect',{x:-6.5,y:-6.5,width:13,height:13,rx:3.5,fill:'#15803d',stroke:'#fff',"stroke-width":1.4},g);
+      const ic=el('g',{transform:'translate(-4.2 -4.2) scale(0.35)',fill:'none',stroke:'#fff',"stroke-width":2.4,"stroke-linecap":'round',"stroke-linejoin":'round'},g); ic.innerHTML=MAP_IC.door;
+      const nm=t(lbl).replace(/\s*\((floor|plan) 1\)/i,''), fs=5.2, w=nm.length*fs*0.56+6;
+      const lb=el('g',{class:'mlbl',transform:'translate(0 11)'},g);
+      el('rect',{x:-w/2,y:-4.2,width:w,height:8.4,rx:4.2,fill:'#fff',stroke:'#15803d',"stroke-width":.8,opacity:.95},lb);
+      const tx=el('text',{x:0,y:.4,"text-anchor":'middle',"dominant-baseline":'middle',"font-size":fs,"font-weight":700,fill:'#1f2937'},lb);tx.textContent=nm; } }
   // connecting corridor: a light-blue band leaving the plan, with a tag saying where it leads (tap to go there)
   { const L=CORR_LINKS[floor]; if(L){ const len=26, x2=L.x+L.dx*len, y2=L.y+L.dy*len;
     el('line',{x1:L.x,y1:L.y,x2,y2,stroke:'#38bdf8',"stroke-width":9,"stroke-linecap":'round',opacity:.35},svg);
