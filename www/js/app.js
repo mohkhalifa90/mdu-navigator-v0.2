@@ -530,7 +530,7 @@ const tileHtml=(k,d3)=>{const s=TILE[k]||TILE.link;return `<span class="ltile${s
 const ext=(href,title,desc,tile='link')=>{const web=/^https?:/.test(href);return `<a class="item link" href="${href}" ${web?'target="_blank" rel="noopener"':''}>${tileHtml(tile)}<span><span class="t">${esc(title)}</span>${desc?`<br><span class="s">${esc(desc)}</span>`:''}</span>${web?`<span class="lext" title="${esc(t('web'))}">${svgi('ext',18)}</span>`:`<span class="lact ${tile}">${svgi(tile,15)}${esc(tile==='phone'?t('call'):t('email'))}</span>`}</a>`;};
 const phoneRow=(label,n)=>ext(tel(n),label,n,'phone');
 const mailRow=(label,m)=>ext('mailto:'+m,label,m,'mail');
-const APP_VERSION='1.0.3', FEEDBACK_MAIL='Mai25021@student.mdu.se';
+const APP_VERSION='1.0.4', FEEDBACK_MAIL='Mai25021@student.mdu.se';
 const footNote=()=>`<p class="note unoff">${t('unofficial')}<br>${t('copy',{y:new Date().getFullYear()})}</p>`;
 function mapBtn(code){const r=BYCODE.get(norm(code));return r?`<button class="ghost small" type="button" data-room="${esc(r.key)}">${t('showMap')}: <span class="code">${esc(code)}</span></button>`:'';}
 const det=(title,body,open)=>`<details class="card fold"${open?' open':''}><summary>${esc(title)}</summary><div class="foldbody">${body}</div></details>`;
@@ -836,7 +836,7 @@ function renderBus(){
 const svg=document.getElementById('map');const NS='http://www.w3.org/2000/svg';
 let vb={x:0,y:0,w:420,h:640},vbInit=false;
 function sizeMap(){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const cy=vb.y+vb.h/2;vb.h=vb.w*H/W;vb.y=cy-vb.h/2;applyVB();}
-function applyVB(){svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);svg.classList.toggle('zclose',vb.w<300);}
+function applyVB(){svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);svg.classList.toggle('zclose',vb.w<300);svg.classList.toggle('zfar',vb.w>=300);}
 function mapTop(){return document.querySelector('.mapbar').offsetHeight+16;}
 function fitBox(x0,y0,x1,y1,pad=20){
   const W=svg.clientWidth||1,H=svg.clientHeight||1,sheetH=document.getElementById('sheet').offsetHeight,top=mapTop();
@@ -872,7 +872,7 @@ let LAY=Object.assign({entr:1,food:1,help:1,lib:1,wc:1,aed:1,stairs:1},store.get
 const PLACE_STYLE=r=>{
   if(r.kind==='lib') return {lay:'lib',bg:'#8b5a2b',ic:'book'};
   if(r.kind==='food'||r.kind==='cafe') return {lay:'food',bg:'#d97706',ic:'food'};
-  if(r.kind==='wc') return {lay:'wc',bg:'#0369a1',ic:r.acc?'wheel':'wc'};
+  if(r.kind==='wc') return {lay:'wc',bg:'#0369a1',ic:'wc'};
   if(r.kind==='locker') return {lay:'help',bg:'#475569',ic:'locker'};
   if(r.kind==='help'&&/health|hälsa/i.test(r.id)) return {lay:'help',bg:'#0d9488',ic:'cross'};
   if(r.kind==='help'&&/student cent|studenttorget/i.test(r.id)) return {lay:'help',bg:'#F25A0C',ic:'people'};
@@ -883,6 +883,8 @@ const MAP_IC={wheel:'<circle cx="12" cy="4.5" r="1.8" fill="#fff"/><path d="M11 
 const AREAS={"E1":[["Restaurang",[[551.0,249.6],[538.4,247.0],[540.2,236.0],[536.2,232.8],[530.0,235.4],[530.2,247.2],[518.0,246.8],[519.4,224.6],[516.8,219.4],[519.2,211.6],[515.2,208.4],[510.2,209.6],[507.8,215.4],[508.0,254.2],[499.6,247.0],[486.0,247.4],[478.0,256.0],[472.8,255.8],[475.6,250.8],[472.2,247.2],[445.6,247.2],[442.8,250.2],[443.0,258.0],[452.0,262.6],[444.4,263.6],[444.2,274.6],[441.4,274.2],[441.8,233.8],[431.6,232.2],[428.6,238.0],[424.0,232.0],[412.0,232.2],[409.2,235.2],[411.6,271.8],[416.0,273.6],[419.8,301.6],[492.6,302.2],[494.2,316.2],[499.2,320.6],[503.8,318.0],[505.0,304.0],[520.6,301.8],[520.8,293.4],[554.2,292.2],[553.0,275.2],[521.8,274.6],[523.0,267.6],[529.8,264.8],[529.0,257.6],[533.2,255.0],[544.0,257.2],[550.6,253.2]]]],"U1":[["Restaurant Rosenhill",[[365.0,537.6],[364.2,548.2],[353.2,550.4],[353.6,613.8],[364.0,614.8],[365.8,626.0],[379.8,626.2],[380.2,637.8],[445.2,637.6],[445.0,538.4]]],["University Library",[[67.4,506.2],[68.0,630.2],[152.6,630.6],[157.4,618.6],[168.4,619.8],[170.2,613.4],[186.8,612.4],[186.2,547.6],[191.8,543.6],[187.2,536.6],[186.2,505.6],[173.0,505.2],[168.0,492.2],[140.8,492.2],[137.8,500.6],[129.8,500.4],[128.0,504.0],[124.2,500.0],[108.0,499.0],[103.8,504.2],[102.6,499.0],[93.2,498.2],[92.4,494.2],[86.6,491.4],[83.6,493.4],[81.2,505.2]]],["Lunch area",[[292.6,42.6],[292.0,57.8],[304.6,59.2],[304.2,68.4],[291.6,70.2],[292.6,84.6],[345.0,85.0],[349.6,88.6],[350.2,149.0],[361.8,150.4],[362.4,74.4],[369.4,70.4],[374.0,72.6],[376.0,69.8],[373.4,64.4],[362.4,63.8],[362.0,42.6]]],["Student Centre",[[381.8,446.2],[375.4,449.2],[375.6,517.0],[395.0,519.2],[397.4,517.4],[397.4,491.2],[408.0,490.8],[411.4,485.6],[402.2,483.2],[395.6,476.8],[390.4,485.0],[390.0,449.2]]]],"U2":[["University Library",[[103.8,484.6],[102.6,501.2],[88.6,499.0],[85.4,502.4],[86.4,539.8],[169.8,540.2],[170.2,544.2],[162.6,541.0],[126.6,541.0],[124.0,544.6],[119.4,541.0],[88.6,541.0],[78.8,544.8],[77.8,564.2],[85.2,566.4],[77.8,568.6],[77.8,585.4],[85.2,588.8],[77.8,591.0],[77.8,607.8],[85.2,611.0],[77.8,613.2],[78.2,630.2],[81.8,632.8],[97.6,632.6],[100.8,625.6],[102.4,631.6],[119.0,631.8],[123.0,625.6],[124.6,632.6],[142.4,632.8],[145.4,625.6],[147.0,632.6],[163.6,632.8],[167.8,625.6],[169.4,631.6],[187.4,631.4],[188.8,620.2],[176.4,625.6],[171.6,620.2],[169.8,608.2],[172.4,608.4],[172.4,617.0],[175.4,618.8],[178.2,608.0],[204.0,606.2],[202.6,500.0],[189.6,499.0],[187.8,488.4],[170.0,488.2],[167.6,490.0],[168.0,501.2],[164.4,501.2],[164.2,489.6],[159.2,487.2],[156.0,489.4],[155.8,501.2],[153.4,496.4],[147.4,496.2],[144.2,500.2],[142.6,495.8],[125.6,494.6],[121.6,501.4],[121.4,495.4],[114.6,494.0],[111.2,501.2],[111.0,487.0]]]],"E2":[["University Library",[[446.0,97.4],[444.0,106.0],[451.8,107.2],[451.8,110.8],[445.6,110.2],[443.8,117.8],[446.6,120.8],[452.4,119.4],[452.4,123.6],[445.6,123.0],[443.8,130.4],[446.6,133.4],[452.0,132.4],[448.0,141.2],[452.6,144.6],[452.6,148.6],[444.6,147.0],[442.8,154.8],[445.8,158.0],[452.8,157.4],[450.0,169.6],[457.0,176.4],[461.6,176.4],[467.4,171.0],[466.4,151.8],[472.0,151.2],[474.0,144.4],[496.6,146.2],[502.2,141.4],[497.0,136.0],[508.4,132.4],[508.6,136.4],[504.4,139.8],[508.4,144.6],[507.6,155.4],[499.4,160.0],[501.6,171.0],[500.2,173.2],[489.8,170.4],[485.8,173.6],[486.4,185.8],[492.4,188.6],[488.6,190.6],[485.8,199.0],[491.2,208.4],[486.4,211.2],[485.8,216.0],[490.2,221.0],[497.2,220.6],[505.8,211.2],[506.4,205.6],[512.4,209.0],[516.6,204.6],[514.2,194.6],[517.2,187.2],[516.4,176.2],[519.6,172.8],[519.6,131.0],[516.4,127.6],[514.8,100.2],[494.8,96.6],[474.0,98.8],[469.8,95.2]]]],"R1":[["Lunch area",[[154.4,336.4],[101.2,354.6],[104.6,382.6],[96.8,408.4],[116.2,416.2],[117.2,429.6],[129.8,430.6],[129.6,474.2],[132.0,476.0],[160.4,474.2],[160.0,421.4],[146.0,419.2],[146.0,360.8],[160.0,358.6],[156.4,346.0],[160.0,341.0]]]],"E4":[["Student Health",[[385.0,217.2],[383.6,234.8],[393.4,236.4],[394.8,218.8]]]]};
 // the connecting corridor between U (floor 2) and R (floor 3): where it leaves each plan, and where it leads
 const CORR_LINKS={U2:{x:387,y:627,dx:0,dy:1,to:'R3',lbl:'linkToR'},R3:{x:195,y:40,dx:0,dy:-1,to:'U2',lbl:'linkToU'}};
+// where each map symbol sits: moved a little from its room's centre onto empty paper, so it does not hide the plan's own text
+const MARK_POS={"R1":{"Caf\u00e9 Prego Origo|135|380":[140.0,374.0],"WC|182|130":[175.0,132.0],"WC|173|358":[181.0,351.0],"WC|182|492":[174.0,493.0],"Lunch area|155|435":[155.0,435.0],"Lunch area|150|300":[146.0,296.0],"WC|367|319":[374.0,328.0],"Lockers|244|198":[252.0,199.0],"en|ent_w":[64.0,177.0],"en|ent_e":[375.0,342.0],"en|ent_n":[186.0,48.0],"en|ent_s":[176.0,556.0],"st|stN":[213.0,185.0],"st|stC":[223.0,315.0],"st|stS":[209.0,459.0],"lift|0":[212.0,571.0]},"R2":{"WC|186|130":[195.0,134.0],"WC|186|490":[195.0,488.0],"Lockers|244|563":[244.0,563.0],"st|stN":[207.0,184.0],"st|stC":[219.0,312.0],"st|stS":[208.0,430.0]},"R3":{"Helpdesk|228|498":[238.0,499.0],"WC|215|602":[207.0,604.0],"st|stN":[214.0,185.0],"st|stC":[218.0,313.0],"st|stS":[210.0,456.0]},"U1":{"Student Centre|400|475":[394.0,485.0],"Restaurant Rosenhill|395|570":[395.0,567.0],"Lunch area|344.5|58":[347.5,60.0],"Student Health Service|369|375":[371.0,386.0],"University Library|125|562":[124.0,556.0],"en|entW":[235.0,183.5],"en|entN":[264.0,419.0],"en|entS":[264.0,519.0],"st|stA":[335.0,75.0],"st|stB":[335.0,186.5],"st|stC":[335.0,324.0],"st|stE":[530.0,184.0],"st|stT":[168.0,463.0],"st|stTB":[29.0,377.0],"st|stS":[340.0,475.0]},"U2":{"University Library|145|595":[145.0,595.0],"Lockers|378|95.2":[386.0,92.2],"st|stA":[348.0,55.0],"st|stB":[348.0,185.0],"st|stC":[345.0,319.0],"st|stE":[529.0,186.0],"st|stT":[185.0,460.0],"st|stTB":[47.0,361.0],"st|stS":[347.0,476.0]},"U3":{"st|stA":[335.0,70.0],"st|stB":[336.0,202.8],"st|stC":[329.0,328.0],"st|stE":[530.0,179.0],"st|stTB":[36.0,366.0],"st|stT":[188.0,440.0]},"E1":{"Studenttorget|441.4|125.4":[429.4,125.4],"Restaurang|474.1|272.6":[474.1,268.6],"Student pantry|372.6|233.4":[366.6,233.4],"University Library|539.5|63.2":[534.5,67.2],"en|entW":[14.9,161.4],"en|entMain":[409.5,62.6],"en|entE":[586.8,279.4],"st|stW":[97.7,130.1],"st|stE":[369.6,164.4],"st|stC":[460.0,175.7],"st|stS":[406.6,286.2]},"E2":{"University Library|474.1|161.4":[463.1,163.4],"st|stW":[100.7,123.9],"st|stE":[376.5,198.1],"st|stC":[459.0,169.7],"st|stS":[406.6,285.2]},"E3":{"Student pantry|336.6|213.7":[335.6,215.7],"Lockers|328|157":[326.0,158.0],"st|stW":[95.7,109.9],"st|stE":[377.5,184.8],"st|stC":[458.0,172.7],"st|stS":[408.6,287.2]},"E4":{"Student Health|395.5|233.4":[389.5,230.4],"st|stE":[377.5,199.1],"st|stC":[465.0,172.7],"st|stS":[408.6,287.2]},"X1":{},"X2":{}};
 // lifts that are not part of the routing graph (shown on the map only)
 const EXTRA_LIFTS={R1:[[212,579]]};
 // where the plan images draw a defibrillator: [x, y, size] in plan units (found by matching the AED symbol)
@@ -897,51 +899,61 @@ function renderMap(){
     el('polygon',{points:pts.map(p=>p.join(',')).join(' '),fill:st.bg,"fill-opacity":.14,stroke:st.bg,"stroke-opacity":.55,"stroke-width":1.2,"stroke-dasharray":'3 2',class:'marea'},svg);
   }
   // defibrillators: the plans draw them grey or dark blue; paint each one in the standard AED green so it stands out
-  if(LAY.aed) for(const [x,y,z] of (AED_MARKS[floor]||[])){
-    const k=(z+1.5)/24, g=el('g',{transform:`translate(${x-12*k} ${y-12*k}) scale(${k})`},svg);
-    el('rect',{x:0,y:0,width:24,height:24,rx:4,fill:'#00a651',stroke:'#fff',"stroke-width":1.2},g);
-    el('path',{d:'M11 21.2 3.6 14A4.7 4.7 0 0 1 10.9 8l.1.2.1-.2a4.7 4.7 0 0 1 7.3 6Z',fill:'#fff'},g);
-    el('path',{d:'M11.9 10.2 8.9 14.6h2.4l-.9 3.6 3.3-4.8h-2.4z',fill:'#00a651'},g);
-    el('path',{d:'M18.2 2.5h1.9v2.3h2.3v1.9h-2.3V9h-1.9V6.7h-2.3V4.8h2.3z',fill:'#fff'},g);
-  }
-  // stairs and lifts: a small blue badge so students can see where they are (the plans draw them faintly)
+  // ---- map symbols: defibrillators, stairs/lifts, places and entrances ----
+  // collected first, then spread apart so no two symbols overlap; a symbol that had to move gets a thin line to its spot
+  const MP=MARK_POS[floor]||{}, at=(k,x,y)=>MP[k]||[x,y];
+  const items=[], ICG=(g,html,col='#fff')=>{const ic=el('g',{transform:'translate(-3.4 -3.4) scale(0.283)',fill:'none',stroke:col,"stroke-width":2.6,"stroke-linecap":'round',"stroke-linejoin":'round'},g);ic.innerHTML=html;};
+  if(LAY.aed) for(const [x,y,z] of (AED_MARKS[floor]||[])){ const k=(z+1.5)/24;
+    items.push({x,y,hw:12*k,hh:12*k,fixed:1,draw:g=>{const q=el('g',{transform:`translate(${-12*k} ${-12*k}) scale(${k})`},g);
+      el('rect',{x:0,y:0,width:24,height:24,rx:4,fill:'#00a651',stroke:'#fff',"stroke-width":1.2},q);
+      el('path',{d:'M11 21.2 3.6 14A4.7 4.7 0 0 1 10.9 8l.1.2.1-.2a4.7 4.7 0 0 1 7.3 6Z',fill:'#fff'},q);
+      el('path',{d:'M11.9 10.2 8.9 14.6h2.4l-.9 3.6 3.3-4.8h-2.4z',fill:'#00a651'},q);
+      el('path',{d:'M18.2 2.5h1.9v2.3h2.3v1.9h-2.3V9h-1.9V6.7h-2.3V4.8h2.3z',fill:'#fff'},q);}}); }
   { const G=f.graph&&f.graph.nodes||{}, onRoute=route?route.marks.filter(m=>m.fk===floor):[];
     const kind=k=>/^lift/.test(k)?'lift':floor[0]==='E'||floor[0]==='X'?(k==='stC'||k==='stS'?'lift':'both'):floor[0]==='R'&&(k==='stN'||k==='stS')?'both':'stairs';
-    const IC={stairs:'M5 19h4v-4h4v-4h4V7h3',lift:null};
     const extra=(EXTRA_LIFTS[floor]||[]).map((p,i)=>['lift'+i,p]);
-    if(LAY.stairs) for(const [k,[x,y]] of [...Object.entries(G),...extra]){ if(!/^st|^lift/.test(k))continue;
-      if(onRoute.some(m=>Math.hypot(m.x-x,m.y-y)<10))continue;
-      const kd=kind(k), n=kd==="both"?2:1, r=6, w=n*2*r;
-      const g=el('g',{transform:`translate(${x-w/2} ${y-r})`,class:'stbadge'},svg);
-      el('rect',{x:0,y:0,width:w,height:2*r,rx:r,fill:'#2563eb',stroke:'#fff',"stroke-width":1,opacity:.92},g);
-      const draw=(ox,what)=>{const q=el('g',{transform:`translate(${ox+1.6} 1.6) scale(${(2*r-3.2)/24})`},g);
-        if(what==='stairs') el('path',{d:IC.stairs,fill:'none',stroke:'#fff',"stroke-width":2.6,"stroke-linejoin":'round',"stroke-linecap":'round'},q);
-        else{ el('rect',{x:5,y:3,width:14,height:18,rx:2,fill:'none',stroke:'#fff',"stroke-width":2.2},q);
-          el('path',{d:'M12 6.5 15 10H9z M12 17.5 9 14h6z',fill:'#fff'},q);} };
-      if(kd==='both'){draw(0,'stairs');draw(2*r,'lift');} else draw(0,kd);
-    } }
-  // place markers: a round badge with an icon, and the name next to it once the map is zoomed in
+    if(LAY.stairs) for(const [k,[x0,y0]] of [...Object.entries(G),...extra]){ if(!/^st|^lift/.test(k))continue;
+      if(onRoute.some(m=>Math.hypot(m.x-x0,m.y-y0)<10))continue;
+      const [x,y]=at(/^lift/.test(k)?'lift|'+k.slice(4):'st|'+k,x0,y0);
+      const kd=kind(k), n=kd==='both'?2:1, r=4.6;
+      items.push({x,y,hw:n*r,hh:r,draw:g=>{
+        el('rect',{x:-n*r,y:-r,width:2*n*r,height:2*r,rx:r,fill:'#2563eb',stroke:'#fff',"stroke-width":.9},g);
+        const one=(ox,what)=>{const q=el('g',{transform:`translate(${ox-r+1.3} ${-r+1.3}) scale(${(2*r-2.6)/24})`},g);
+          if(what==='stairs') el('path',{d:'M5 19h4v-4h4v-4h4V7h3',fill:'none',stroke:'#fff',"stroke-width":2.8,"stroke-linejoin":'round',"stroke-linecap":'round'},q);
+          else{ el('rect',{x:5,y:3,width:14,height:18,rx:2,fill:'none',stroke:'#fff',"stroke-width":2.4},q); el('path',{d:'M12 6.5 15 10H9z M12 17.5 9 14h6z',fill:'#fff'},q);} };
+        if(kd==='both'){one(-r,'stairs');one(r,'lift');} else one(0,kd);}}); } }
   for(const r of ROOMS){ if(r.fk!==floor||(target&&r.key===target.key))continue; const st=PLACE_STYLE(r); if(!st||!LAY[st.lay])continue;
-    const g=el('g',{transform:`translate(${r.x} ${r.y})`,class:'pmark'},svg);
-    el('circle',{r:6.5,fill:st.bg,stroke:'#fff',"stroke-width":1.4},g);
-    const ic=el('g',{transform:'translate(-4.2 -4.2) scale(0.35)',fill:'none',stroke:'#fff',"stroke-width":2.4,"stroke-linecap":'round',"stroke-linejoin":'round'},g);
-    ic.innerHTML=MAP_IC[st.ic]||SVGI[st.ic]||'';
-    const nm=dn(r), fs=5.2, w=nm.length*fs*0.56+6;
-    const lb=el('g',{class:'mlbl',transform:'translate(0 11)'},g);
-    el('rect',{x:-w/2,y:-4.2,width:w,height:8.4,rx:4.2,fill:'#fff',stroke:st.bg,"stroke-width":.8,opacity:.95},lb);
-    const tx=el('text',{x:0,y:.4,"text-anchor":'middle',"dominant-baseline":'middle',"font-size":fs,"font-weight":700,fill:'#1f2937'},lb);tx.textContent=nm;
-  }
-  // entrances: a green door badge with the entrance name once zoomed in
+    const nm=dn(r)+(r.n?` ×${r.n}`:'')+(r.acc?' ♿':'');
+    const [mx,my]=at(r.id+'|'+r.x+'|'+r.y,r.x,r.y);
+    items.push({x:mx,y:my,hw:5,hh:5,label:nm,col:st.bg,pri:r.kind==='wc'?2:1,draw:g=>{
+      el('circle',{r:5,fill:st.bg,stroke:'#fff',"stroke-width":1.1},g); ICG(g,MAP_IC[st.ic]||SVGI[st.ic]||'');
+      if(r.acc){ el('circle',{cx:4.2,cy:-4.2,r:2.7,fill:'#fff',stroke:st.bg,"stroke-width":.6},g);
+        const q=el('g',{transform:'translate(2.4 -6) scale(0.15)',fill:'none',stroke:st.bg,"stroke-width":3,"stroke-linecap":'round'},g); q.innerHTML=MAP_IC.wheel.replace('fill="#fff"','fill="'+st.bg+'"'); }
+      if(r.n){ el('circle',{cx:-4.4,cy:-4.2,r:2.7,fill:'#fff',stroke:st.bg,"stroke-width":.6},g);
+        const tx=el('text',{x:-4.4,y:-4,"text-anchor":'middle',"dominant-baseline":'middle',"font-size":3.6,"font-weight":800,fill:st.bg},g); tx.textContent=r.n; } }}); }
   if(LAY.entr){ const sp=startPoint();
     for(const [id,lbl] of [...ENTR.vas,...ENTR.esk]){ const P=POS.get(id); if(!P||P.fk!==floor)continue;
       if(sp&&sp.fk===floor&&Math.hypot(sp.x-P.x,sp.y-P.y)<4&&target)continue;
-      const g=el('g',{transform:`translate(${P.x} ${P.y})`,class:'pmark'},svg);
-      el('rect',{x:-6.5,y:-6.5,width:13,height:13,rx:3.5,fill:'#15803d',stroke:'#fff',"stroke-width":1.4},g);
-      const ic=el('g',{transform:'translate(-4.2 -4.2) scale(0.35)',fill:'none',stroke:'#fff',"stroke-width":2.4,"stroke-linecap":'round',"stroke-linejoin":'round'},g); ic.innerHTML=MAP_IC.door;
-      const nm=t(lbl).replace(/\s*\((floor|plan) 1\)/i,''), fs=5.2, w=nm.length*fs*0.56+6;
-      const lb=el('g',{class:'mlbl',transform:'translate(0 11)'},g);
-      el('rect',{x:-w/2,y:-4.2,width:w,height:8.4,rx:4.2,fill:'#fff',stroke:'#15803d',"stroke-width":.8,opacity:.95},lb);
-      const tx=el('text',{x:0,y:.4,"text-anchor":'middle',"dominant-baseline":'middle',"font-size":fs,"font-weight":700,fill:'#1f2937'},lb);tx.textContent=nm; } }
+      const [ex,ey]=at('en|'+id.split(':')[1],P.x,P.y);
+      items.push({x:ex,y:ey,hw:5,hh:5,label:t(lbl).replace(/\s*\((floor|plan) 1\)/i,''),col:'#15803d',pri:0,draw:g=>{
+        el('rect',{x:-5,y:-5,width:10,height:10,rx:2.8,fill:'#15803d',stroke:'#fff',"stroke-width":1.1},g); ICG(g,MAP_IC.door);}}); } }
+  // spread overlapping symbols apart (a few relaxation passes; the defibrillators stay on the plan's own symbol)
+  for(const it of items){it.ox=it.x;it.oy=it.y;}
+  for(let pass=0;pass<40;pass++){ let moved=false;
+    for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){ const A=items[i],B=items[j];
+      const ox=A.hw+B.hw+1.2-Math.abs(A.x-B.x), oy=A.hh+B.hh+1.2-Math.abs(A.y-B.y); if(ox<=0||oy<=0)continue;
+      let dx=B.x-A.x, dy=B.y-A.y; if(!dx&&!dy){dx=Math.cos(i+j);dy=Math.sin(i+j);}
+      const L=Math.hypot(dx,dy), push=Math.min(ox,oy)/2+.05, ux=dx/L, uy=dy/L, wa=A.fixed?0:B.fixed?2:1, wb=B.fixed?0:A.fixed?2:1;
+      if(!wa&&!wb)continue;
+      A.x-=ux*push*wa; A.y-=uy*push*wa; B.x+=ux*push*wb; B.y+=uy*push*wb; moved=true; }
+    if(!moved)break; }
+  const placedL=[];
+  for(const it of items.sort((a,b)=>(b.fixed?1:0)-(a.fixed?1:0))){
+    if(Math.hypot(it.x-it.ox,it.y-it.oy)>1){ el('line',{x1:it.ox,y1:it.oy,x2:it.x,y2:it.y,stroke:'#475569',"stroke-width":.6,opacity:.8,class:'pmark'},svg);
+      el('circle',{cx:it.ox,cy:it.oy,r:1.1,fill:'#475569',class:'pmark'},svg); }
+    const g=el('g',{transform:`translate(${it.x} ${it.y})`,class:it.fixed?'aedm':it.label!=null?'pmark':'stbadge'},svg); it.draw(g);
+  }
+  // (names are not drawn on the map: they covered the plan's own labels; tapping a symbol opens its card)
   // connecting corridor: a light-blue band leaving the plan, with a tag saying where it leads (tap to go there)
   { const L=CORR_LINKS[floor]; if(L){ const len=26, x2=L.x+L.dx*len, y2=L.y+L.dy*len;
     el('line',{x1:L.x,y1:L.y,x2,y2,stroke:'#38bdf8',"stroke-width":9,"stroke-linecap":'round',opacity:.35},svg);
