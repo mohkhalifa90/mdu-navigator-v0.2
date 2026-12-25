@@ -20,7 +20,7 @@ const T = {
   setStart:'Set as my starting point',setStartHint:'New routes will start from this room instead of the entrance.',startSet:'Routes now start from {r}',indoorOnly:'Stay indoors',
   outStep:'Go OUT of the building through “{from}” (red “Go out here” tag on the map), walk outside and go in through “{to}” (about 1 min)',cancel:'Cancel',close:'Close',sameSpot:'You’re already there.',
   wc:'Toilets',food:'Food & café',quiet:'Quiet spaces',help:'Help & service',aed:'Defibrillators',layersT:'Show on the map',layStairs:'Stairs and lifts',linkToR:'Connecting corridor to R Block',linkToU:'Connecting corridor to U Block',halls:'Named halls',lib:'Library',entr:'Entrances',
-  stairsBy:'the stairs by {r}',stairsLiftBy:'the stairs and lift by {r}',rtComp:'Computer room',rtDrama:'Drama room',rtExam:'Exam room',wcAcc:'accessible toilet',locker:'Lockers',stSpiral:'the spiral stairs in the middle',stUA:'the north-west stairs',stUB:'the west stairs (middle)',stUC:'the south-west stairs',stUE:'the east stairs',stUT:'the stairs in front of the library (by U2-273)',stUL:'the stairs inside the University Library',stUTB:'the stairs inside T Block (north-west corner)',
+  stairsBy:'the stairs by {r}',stairsLiftBy:'the stairs and lift by {r}',rtComp:'Computer room',rtDrama:'Drama room',rtExam:'Exam room',wcAcc:'accessible toilet',calmNote:'A quiet room for reflection and prayer, open to all faiths. Many students use it for prayer.',locker:'Lockers',stSpiral:'the spiral stairs in the middle',stUA:'the north-west stairs',stUB:'the west stairs (middle)',stUC:'the south-west stairs',stUE:'the east stairs',stUT:'the stairs in front of the library (by U2-273)',stUL:'the stairs inside the University Library',stUTB:'the stairs inside T Block (north-west corner)',
   stEW:'the Västra länken stairs and lifts',stEE:'the Östra länken stairs and lifts',stEC:'the lifts by Studenttorget',stES:'the lift by the C building',
   ent_rw:'R Block main entrance (floor 1)',ent_rn:'R Block entrance by R1-121',ent_re:'R Block entrance by R1-452',ent_rs:'R Block entrance by R1-152',
   ent_uw:'U Block entrance (floor 1)',ent_un:'Entrance between T and U (north side)',ent_us:'Entrance between T and U (south side)',
@@ -65,7 +65,7 @@ const T = {
   setStart:'Använd som startpunkt',setStartHint:'Nya vägar börjar från den här salen i stället för entrén.',startSet:'Vägarna börjar nu från {r}',indoorOnly:'Gå inomhus',
   outStep:'Gå UT ur byggnaden genom ”{from}” (röd ”Gå ut här” på kartan), gå utomhus och in genom ”{to}” (cirka 1 min)',cancel:'Avbryt',close:'Stäng',sameSpot:'Du är redan där.',
   wc:'Toaletter',food:'Mat och café',quiet:'Lugna platser',help:'Hjälp och service',aed:'Hjärtstartare',layersT:'Visa på kartan',layStairs:'Trappor och hissar',linkToR:'Förbindelsegång till hus R',linkToU:'Förbindelsegång till hus U',halls:'Salar med namn',lib:'Bibliotek',entr:'Entréer',
-  stairsBy:'trappan vid {r}',stairsLiftBy:'trappan och hissen vid {r}',rtComp:'Datorsal',rtDrama:'Dramasal',rtExam:'Tentamensrum',wcAcc:'rullstolsanpassad toalett',locker:'Skåp',stSpiral:'spiraltrappan i mitten',stUA:'trappan i nordväst',stUB:'västra trappan (mitten)',stUC:'trappan i sydväst',stUE:'östra trappan',stUT:'trappan framför biblioteket (vid U2-273)',stUL:'trappan inne i Universitetsbiblioteket',stUTB:'trappan inne i hus T (nordvästra hörnet)',
+  stairsBy:'trappan vid {r}',stairsLiftBy:'trappan och hissen vid {r}',rtComp:'Datorsal',rtDrama:'Dramasal',rtExam:'Tentamensrum',wcAcc:'rullstolsanpassad toalett',calmNote:'Ett stilla rum för reflektion och bön, öppet för alla trosinriktningar. Många studenter använder det för bön.',locker:'Skåp',stSpiral:'spiraltrappan i mitten',stUA:'trappan i nordväst',stUB:'västra trappan (mitten)',stUC:'trappan i sydväst',stUE:'östra trappan',stUT:'trappan framför biblioteket (vid U2-273)',stUL:'trappan inne i Universitetsbiblioteket',stUTB:'trappan inne i hus T (nordvästra hörnet)',
   stEW:'trapphuset och hissarna vid Västra länken',stEE:'trapphuset och hissarna vid Östra länken',stEC:'hissarna vid Studenttorget',stES:'hissen vid C-huset',
   ent_rw:'Hus R huvudentré (plan 1)',ent_rn:'Hus R entré vid R1-121',ent_re:'Hus R entré vid R1-452',ent_rs:'Hus R entré vid R1-152',
   ent_uw:'Hus U entré (plan 1)',ent_un:'Entrén mellan T och U (norra sidan)',ent_us:'Entrén mellan T och U (södra sidan)',
@@ -530,7 +530,7 @@ const tileHtml=(k,d3)=>{const s=TILE[k]||TILE.link;return `<span class="ltile${s
 const ext=(href,title,desc,tile='link')=>{const web=/^https?:/.test(href);return `<a class="item link" href="${href}" ${web?'target="_blank" rel="noopener"':''}>${tileHtml(tile)}<span><span class="t">${esc(title)}</span>${desc?`<br><span class="s">${esc(desc)}</span>`:''}</span>${web?`<span class="lext" title="${esc(t('web'))}">${svgi('ext',18)}</span>`:`<span class="lact ${tile}">${svgi(tile,15)}${esc(tile==='phone'?t('call'):t('email'))}</span>`}</a>`;};
 const phoneRow=(label,n)=>ext(tel(n),label,n,'phone');
 const mailRow=(label,m)=>ext('mailto:'+m,label,m,'mail');
-const APP_VERSION='1.0.5', FEEDBACK_MAIL='Mai25021@student.mdu.se';
+const APP_VERSION='1.0.6', FEEDBACK_MAIL='Mai25021@student.mdu.se';
 const footNote=()=>`<p class="note unoff">${t('unofficial')}<br>${t('copy',{y:new Date().getFullYear()})}</p>`;
 function mapBtn(code){const r=BYCODE.get(norm(code));return r?`<button class="ghost small" type="button" data-room="${esc(r.key)}">${t('showMap')}: <span class="code">${esc(code)}</span></button>`:'';}
 const det=(title,body,open)=>`<details class="card fold"${open?' open':''}><summary>${esc(title)}</summary><div class="foldbody">${body}</div></details>`;
@@ -874,6 +874,7 @@ const PLACE_STYLE=r=>{
   if(r.kind==='food'||r.kind==='cafe') return {lay:'food',bg:'#d97706',ic:'food'};
   if(r.kind==='wc') return {lay:'wc',bg:'#0369a1',ic:r.acc?'wheel':'wc'};
   if(r.kind==='locker') return {lay:'help',bg:'#475569',ic:'locker'};
+  if(r.kind==='quiet') return {lay:'help',bg:'#6d4bc4',ic:'moon'};
   if(r.kind==='help'&&/health|hälsa/i.test(r.id)) return {lay:'help',bg:'#0d9488',ic:'cross'};
   if(r.kind==='help'&&/student cent|studenttorget/i.test(r.id)) return {lay:'help',bg:'#F25A0C',ic:'people'};
   if(r.kind==='help') return {lay:'help',bg:'#2563eb',ic:'info'};
@@ -920,13 +921,17 @@ function renderMap(){
           el('path',{d:'M12 6.5 15 10H9z M12 17.5 9 14h6z',fill:'#fff'},q);} };
       if(kd==='both'){draw(0,'stairs');draw(2*r,'lift');} else draw(0,kd);
     } }
+  // rooms missing from the plan image (added from a visit on site): write their code where they are
+  for(const r of ROOMS){ if(r.fk!==floor||!r.lbl)continue;
+    const tx=el('text',{x:r.x,y:r.y,"text-anchor":'middle',"dominant-baseline":'middle',"font-size":7.5,"font-family":'Inter,system-ui,sans-serif',fill:'#1f2937',class:'pmark'},svg);
+    tx.textContent=r.id; if(r.alt){const t2=el('text',{x:r.x,y:r.y+8.5,"text-anchor":'middle',"dominant-baseline":'middle',"font-size":7.5,"font-family":'Inter,system-ui,sans-serif',fill:'#1f2937',class:'pmark'},svg);t2.textContent=r.alt.join(' ');} }
   // place markers: a round badge with an icon, and the name next to it once the map is zoomed in
   for(const r of ROOMS){ if(r.fk!==floor||(target&&r.key===target.key))continue; const st=PLACE_STYLE(r); if(!st||!LAY[st.lay])continue;
     const g=el('g',{transform:`translate(${r.x} ${r.y})`,class:'pmark'},svg);
     el('circle',{r:6.5,fill:st.bg,stroke:'#fff',"stroke-width":1.4},g);
     const ic=el('g',{transform:'translate(-4.2 -4.2) scale(0.35)',fill:'none',stroke:'#fff',"stroke-width":2.4,"stroke-linecap":'round',"stroke-linejoin":'round'},g);
     ic.innerHTML=MAP_IC[st.ic]||SVGI[st.ic]||'';
-    const nm=dn(r), fs=5.2, w=nm.length*fs*0.56+6;
+    const nm=dn(r)+(r.n?` ×${r.n}`:'')+(r.acc?' ♿':''), fs=5.2, w=[...nm].length*fs*0.56+6;
     const lb=el('g',{class:'mlbl',transform:'translate(0 11)'},g);
     el('rect',{x:-w/2,y:-4.2,width:w,height:8.4,rx:4.2,fill:'#fff',stroke:st.bg,"stroke-width":.8,opacity:.95},lb);
     const tx=el('text',{x:0,y:.4,"text-anchor":'middle',"dominant-baseline":'middle',"font-size":fs,"font-weight":700,fill:'#1f2937'},lb);tx.textContent=nm;
